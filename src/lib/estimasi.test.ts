@@ -50,3 +50,29 @@ describe('format', () => {
     expect(rupiahSingkat(500_000)).toBe('500 rb')
   })
 })
+
+describe('solusi & biaya bulanan', () => {
+  it('paket solusi dihitung dari kisarannya sendiri', () => {
+    const h = hitungEstimasi({ solusi: ['booking'], layanan: {}, tambahan: [], kilat: false })
+    expect(h).toMatchObject({ jenis: 'kisaran', min: 2_000_000, max: 3_500_000, hariMin: 5, hariMax: 9, diskonMultiLayanan: false })
+  })
+
+  it('solusi + layanan = 2 item → diskon 10%', () => {
+    const h = hitungEstimasi({ solusi: ['booking'], layanan: { L5: 1 }, tambahan: [], kilat: false })
+    expect(h).toMatchObject({ min: 2_700_000, max: 5_850_000, diskonMultiLayanan: true, hariMin: 7, hariMax: 12 })
+  })
+
+  it('A5 & A7 tersedia lewat dasar solusi (company profile = L5)', () => {
+    const h = hitungEstimasi({ solusi: ['company-profile'], layanan: {}, tambahan: ['A5', 'A7'], kilat: false })
+    expect(h).toMatchObject({ min: 2_000_000, max: 5_000_000 })
+  })
+
+  it('biaya bulanan tidak dobel untuk layanan dasar yang sama + perawatan', () => {
+    const h = hitungEstimasi({ solusi: ['booking', 'absensi'], layanan: {}, tambahan: [], kilat: false, perawatan: 'Standar' })
+    if (h.jenis !== 'kisaran') throw new Error('harus kisaran')
+    // booking & absensi sama-sama L1 + L3 → masing-masing sekali, plus perawatan 500 rb
+    expect(h.rincianBulanan.map((r) => r.nama)).toEqual(['Bot Telegram / WhatsApp', 'Otomasi alur kerja', 'Perawatan Standar'])
+    expect(h.bulananMin).toBe(500_000)
+    expect(h.bulananMax).toBe(150_000 + 350_000 + 500_000)
+  })
+})

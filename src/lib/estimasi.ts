@@ -2,12 +2,24 @@ import data from '../data/layanan.json'
 
 export type Layanan = (typeof data.layanan)[number]
 export type Tambahan = (typeof data.tambahan)[number]
+export type Solusi = (typeof data.solusi)[number]
 
 export interface Pilihan {
+  /** id paket solusi (mis. "booking") yang dipilih */
+  solusi?: string[]
   /** kode layanan → jumlah (jumlah > 1 hanya untuk layanan per unit, mis. L3 per alur) */
   layanan: Record<string, number>
   tambahan: string[]
   kilat: boolean
+  /** nama paket perawatan bulanan, opsional */
+  perawatan?: string | null
+}
+
+export interface BarisBulanan {
+  nama: string
+  min: number
+  max: number
+  ket: string
 }
 
 export type HasilEstimasi =
@@ -21,12 +33,23 @@ export type HasilEstimasi =
       hariMax: number
       diskonMultiLayanan: boolean
       kilat: boolean
+      /** biaya berjalan per bulan: pihak ketiga + perawatan */
+      bulananMin: number
+      bulananMax: number
+      rincianBulanan: BarisBulanan[]
     }
 
 const { pengali } = data
 
 export function bulatkan(nilai: number, ke = pengali.pembulatan): number {
   return Math.round(nilai / ke) * ke
+}
+
+/** Kode layanan dasar dari semua pilihan (layanan langsung + dasar tiap solusi). */
+export function kodeDasar(p: Pilihan, sumber = data): string[] {
+  const dariLayanan = Object.keys(p.layanan).filter((k) => p.layanan[k] > 0)
+  const dariSolusi = sumber.solusi.filter((s) => p.solusi?.includes(s.id)).flatMap((s) => s.dasar)
+  return [...new Set([...dariLayanan, ...dariSolusi])]
 }
 
 /** Tambahan yang boleh dipilih untuk kombinasi layanan saat ini. */
@@ -36,30 +59,31 @@ export function tambahanTersedia(t: Tambahan, layananDipilih: string[]): boolean
 }
 
 export function hitungEstimasi(p: Pilihan, sumber = data): HasilEstimasi {
-  const dipilih = sumber.layanan.filter((l) => (p.layanan[l.kode] ?? 0) > 0)
-  if (dipilih.length === 0) return { jenis: 'kosong' }
+  const layananDipilih = sumber.layanan.filter((l) => (p.layanan[l.kode] ?? 0) > 0)
+  const solusiDipilih = sumber.solusi.filter((s) => p.solusi?.includes(s.id))
+  if (layananDipilih.length === 0 && solusiDipilih.length === 0) return { jenis: 'kosong' }
 
-  const konsultasi = dipilih.find((l) => 'konsultasi' in l && l.konsultasi)
+  const konsultasi = layananDipilih.find((l) => 'konsultasi' in l && l.konsultasi)
   if (konsultasi) return { jenis: 'konsultasi', mulaiDari: konsultasi.min }
 
-  const kodeDipilih = dipilih.map((l) => l.kode)
-  const tambahan = sumber.tambahan.filter(
-    (t) => p.tambahan.includes(t.kode) && tambahanTersedia(t, kodeDipilih),
-  )
+  const dasar = kodeDasar(p, sumber)
+  const tambahan = sumber.tambahan.filter((t) => p.tambahan.includes(t.kode) && tambahanTersedia(t, dasar))
 
-  let min = 0
-  let max = 0
-  for (const l of dipilih) {
-    const jumlah = p.layanan[l.kode]
-    min += l.min * jumlah
-    max += (l.max ?? l.min) * jumlah
-  }
-  for (const t of tambahan) {
-    min += t.min
-    max += t.max
-  }
+  // Semua "item utama" (layanan atau solusi) diperlakukan sama untuk harga & durasi.
+  const item = [
+    ...layananDipilih.map((l) => ({
+      min: l.min * p.layanan[l.kode],
+      max: (l.max ?? l.min) * p.layanan[l.kode],
+      hariMin: l.hariMin ?? 0,
+      hariMax: l.hariMax ?? 0,
+    })),
+    ...solusiDipilih.map((s) => ({ min: s.min, max: s.max, hariMin: s.hariMin, hariMax: s.hariMax })),
+  ]
 
-  const diskonMultiLayanan = dipilih.length >= sumber.pengali.minimalLayananUntukDiskon
+  let min = item.reduce((a, x) => a + x.min, 0) + tambahan.reduce((a, t) => a + t.min, 0)
+  let max = item.reduce((a, x) => a + x.max, 0) + tambahan.reduce((a, t) => a + t.max, 0)
+
+  const diskonMultiLayanan = item.length >= sumber.pengali.minimalLayananUntukDiskon
   if (diskonMultiLayanan) {
     min *= sumber.pengali.diskonMultiLayanan
     max *= sumber.pengali.diskonMultiLayanan
@@ -69,10 +93,17 @@ export function hitungEstimasi(p: Pilihan, sumber = data): HasilEstimasi {
     max *= sumber.pengali.kilat
   }
 
-  // Durasi: layanan terlama + 2 hari untuk tiap layanan lain.
-  const tambahHari = (dipilih.length - 1) * sumber.pengali.tambahHariPerLayanan
-  const hariMin = Math.max(...dipilih.map((l) => l.hariMin ?? 0)) + tambahHari
-  const hariMax = Math.max(...dipilih.map((l) => l.hariMax ?? 0)) + tambahHari
+  // Durasi: item terlama + 2 hari untuk tiap item lain.
+  const tambahHari = (item.length - 1) * sumber.pengali.tambahHariPerLayanan
+  const hariMin = Math.max(...item.map((x) => x.hariMin)) + tambahHari
+  const hariMax = Math.max(...item.map((x) => x.hariMax)) + tambahHari
+
+  // Biaya bulanan: pihak ketiga per layanan dasar (tidak dobel) + perawatan.
+  const rincianBulanan: BarisBulanan[] = sumber.layanan
+    .filter((l) => dasar.includes(l.kode) && l.bulanan.max > 0)
+    .map((l) => ({ nama: l.nama, min: l.bulanan.min, max: l.bulanan.max, ket: l.bulanan.ket }))
+  const paket = sumber.perawatan.find((x) => x.nama === p.perawatan)
+  if (paket) rincianBulanan.push({ nama: `Perawatan ${paket.nama}`, min: paket.harga, max: paket.harga, ket: 'Dibayar ke AtaziLabs' })
 
   return {
     jenis: 'kisaran',
@@ -82,6 +113,9 @@ export function hitungEstimasi(p: Pilihan, sumber = data): HasilEstimasi {
     hariMax,
     diskonMultiLayanan,
     kilat: p.kilat,
+    bulananMin: rincianBulanan.reduce((a, x) => a + x.min, 0),
+    bulananMax: rincianBulanan.reduce((a, x) => a + x.max, 0),
+    rincianBulanan,
   }
 }
 
@@ -95,5 +129,6 @@ export function rupiahSingkat(n: number): string {
     const jt = n / 1_000_000
     return `${jt.toLocaleString('id-ID', { maximumFractionDigits: 1 })} jt`
   }
+  if (n === 0) return 'Rp0'
   return `${Math.round(n / 1000)} rb`
 }

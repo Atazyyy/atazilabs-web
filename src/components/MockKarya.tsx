@@ -73,3 +73,31 @@ export function MockPromptCraft() {
     </div>
   )
 }
+
+export function MockTanamanies() {
+  const batang = [38, 52, 44, 70, 61, 86, 74]
+  return (
+    <div className='flex h-full flex-col justify-center gap-3 p-4'>
+      <div className='flex items-center justify-between text-[11px] text-slate-300'>
+        <span>Penjualan 3 outlet · Apr–Sep</span>
+        <span className='rounded bg-teal-400/15 px-1.5 py-0.5 text-teal-300'>42/42 tes ✓</span>
+      </div>
+      <div className='flex h-20 items-end gap-1.5'>
+        {batang.map((t, i) => (
+          <div key={i} className='flex-1 rounded-t bg-gradient-to-t from-teal-500/40 to-cyan-300/90' style={{ height: `${t}%` }} />
+        ))}
+      </div>
+      <div className='grid grid-cols-3 gap-2 text-center text-[10px] text-slate-300'>
+        <div className='rounded-lg bg-white/5 p-1.5'>
+          <b className='block text-xs text-white'>139.832</b>baris
+        </div>
+        <div className='rounded-lg bg-white/5 p-1.5'>
+          <b className='block text-xs text-white'>479</b>duplikat
+        </div>
+        <div className='rounded-lg bg-white/5 p-1.5'>
+          <b className='block text-xs text-white'>4 tools</b>MCP
+        </div>
+      </div>
+    </div>
+  )
+}

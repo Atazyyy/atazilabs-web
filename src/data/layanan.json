@@ -4,71 +4,340 @@
       "kode": "L1",
       "nama": "Bot Telegram / WhatsApp",
       "manfaat": "Order, rekap, pengingat, dan laporan jalan sendiri lewat chat.",
-      "ikon": "💬",
       "min": 1500000,
       "max": 2500000,
       "hariMin": 5,
-      "hariMax": 7
+      "hariMax": 7,
+      "bulanan": { "min": 0, "max": 150000, "ket": "Bot Telegram gratis; WhatsApp Cloud API dibayar per pesan" }
     },
     {
       "kode": "L2",
       "nama": "Workspace Notion",
       "manfaat": "CRM, pipeline order, dan dashboard klien di satu tempat yang rapi.",
-      "ikon": "🗂️",
       "min": 1000000,
       "max": 2500000,
       "hariMin": 4,
-      "hariMax": 7
+      "hariMax": 7,
+      "bulanan": { "min": 0, "max": 160000, "ket": "Notion gratis untuk 1 orang; paket tim dibayar per anggota" }
     },
     {
       "kode": "L3",
       "nama": "Otomasi alur kerja",
       "manfaat": "Form → database → notifikasi, tanpa salin-tempel manual. Harga per alur.",
-      "ikon": "⚙️",
       "min": 500000,
       "max": 1500000,
       "hariMin": 2,
       "hariMax": 4,
-      "perUnit": "alur"
+      "perUnit": "alur",
+      "bulanan": { "min": 0, "max": 350000, "ket": "Make/n8n gratis untuk volume kecil; n8n Cloud ±$20–24/bulan" }
     },
     {
       "kode": "L4",
       "nama": "Chatbot AI",
       "manfaat": "Menjawab pertanyaan pelanggan dari FAQ dan dokumen bisnis kamu, 24 jam.",
-      "ikon": "🤖",
       "min": 2500000,
       "max": 5000000,
       "hariMin": 7,
-      "hariMax": 14
+      "hariMax": 14,
+      "bulanan": { "min": 50000, "max": 300000, "ket": "Biaya API AI, tergantung jumlah percakapan" }
     },
     {
       "kode": "L5",
       "nama": "Landing page",
       "manfaat": "Satu halaman jualan yang cepat, rapi di HP, dan formnya langsung terhubung.",
-      "ikon": "🌐",
       "min": 1000000,
       "max": 3000000,
       "hariMin": 5,
-      "hariMax": 10
+      "hariMax": 10,
+      "bulanan": { "min": 0, "max": 20000, "ket": "Hosting Vercel gratis; domain ±Rp150–250 rb per tahun" }
     },
     {
       "kode": "L6",
       "nama": "Web app custom",
       "manfaat": "Aplikasi kecil sesuai cara kerja tim kamu. Dibahas lewat konsultasi.",
-      "ikon": "🧩",
       "min": 5000000,
       "max": null,
       "hariMin": null,
       "hariMax": null,
-      "konsultasi": true
+      "konsultasi": true,
+      "bulanan": { "min": 0, "max": 400000, "ket": "Database & hosting gratis di awal; berbayar saat pengguna ramai" }
     }
+  ],
+  "kategori": [
+    { "id": "jualan", "nama": "Jualan & pelanggan" },
+    { "id": "jadwal", "nama": "Jadwal & layanan" },
+    { "id": "operasional", "nama": "Tim & operasional" },
+    { "id": "edukasi", "nama": "Edukasi & konten" }
+  ],
+  "solusi": [
+    {
+      "id": "company-profile",
+      "nama": "Company profile",
+      "kategori": "jualan",
+      "untuk": "Usaha yang belum punya website atau masih cuma pakai link IG.",
+      "isi": ["1 halaman, rapi di HP", "Tombol WA dengan pesan otomatis", "Siap muncul di Google"],
+      "dasar": ["L5"],
+      "min": 1000000,
+      "max": 3000000,
+      "hariMin": 5,
+      "hariMax": 10,
+      "demo": [{ "nama": "Tanamanies Cafe", "url": "https://tanamanies-cafe.vercel.app" }]
+    },
+    {
+      "id": "katalog",
+      "nama": "Katalog + order WhatsApp",
+      "kategori": "jualan",
+      "untuk": "Olshop & kuliner yang menerima pesanan lewat chat.",
+      "isi": ["Katalog produk dengan harga & foto", "Keranjang → pesan WA rapi", "Menu digital + QR untuk meja"],
+      "dasar": ["L5"],
+      "min": 1500000,
+      "max": 3500000,
+      "hariMin": 5,
+      "hariMax": 10,
+      "demo": [
+        { "nama": "Teinun", "url": "https://teinun.vercel.app" },
+        { "nama": "MieSalnyy", "url": "https://miesalnya.vercel.app" }
+      ]
+    },
+    {
+      "id": "crm",
+      "nama": "CRM & pipeline pelanggan",
+      "kategori": "jualan",
+      "untuk": "Yang calon pelanggannya sering lupa di-follow-up.",
+      "isi": ["Pipeline prospek → deal", "Pengingat follow-up", "Riwayat tiap pelanggan"],
+      "dasar": ["L2"],
+      "min": 1000000,
+      "max": 2500000,
+      "hariMin": 4,
+      "hariMax": 7,
+      "demo": [
+        { "nama": "Relasera", "url": "https://relasera.vercel.app" },
+        { "nama": "AtaziSpace OS", "url": "https://impartial-headline-1b1.notion.site/AtaziSpace-OS-4050a2f8973080858f2dff5c10f0f37c" }
+      ]
+    },
+    {
+      "id": "chatbot-cs",
+      "nama": "Chatbot customer service",
+      "kategori": "jualan",
+      "untuk": "Chat masuk banyak, pertanyaannya itu-itu saja.",
+      "isi": ["Jawab FAQ 24 jam", "Belajar dari dokumen usaha", "Oper ke admin kalau perlu"],
+      "dasar": ["L4", "L1"],
+      "min": 2500000,
+      "max": 5000000,
+      "hariMin": 7,
+      "hariMax": 14,
+      "demo": [{ "nama": "Tanyara", "url": "https://tanyara.vercel.app" }]
+    },
+    {
+      "id": "booking",
+      "nama": "Booking jadwal",
+      "kategori": "jadwal",
+      "untuk": "Barbershop, salon, klinik kecil, studio foto.",
+      "isi": ["Pelanggan pilih slot sendiri", "Jadwal bentrok tertolak otomatis", "Pengingat H-1 ke pelanggan"],
+      "dasar": ["L1", "L3"],
+      "min": 2000000,
+      "max": 3500000,
+      "hariMin": 5,
+      "hariMax": 9,
+      "demo": [{ "nama": "BarberLagi", "url": "https://barberlagi.vercel.app" }]
+    },
+    {
+      "id": "rental",
+      "nama": "Sewa & rental",
+      "kategori": "jadwal",
+      "untuk": "Rental mobil, motor, kamera, alat pesta.",
+      "isi": ["Cek ketersediaan per tanggal", "Hitung harga sewa otomatis", "Catatan unit keluar-masuk"],
+      "dasar": ["L5", "L3"],
+      "min": 2000000,
+      "max": 4000000,
+      "hariMin": 7,
+      "hariMax": 12,
+      "demo": [{ "nama": "Rentakara", "url": "https://rentakara.vercel.app" }]
+    },
+    {
+      "id": "event",
+      "nama": "Pendaftaran event + tiket QR",
+      "kategori": "jadwal",
+      "untuk": "Workshop, seminar, komunitas, konser kecil.",
+      "isi": ["Form daftar + kuota", "Tiket QR terkirim otomatis", "Pengingat sebelum acara"],
+      "dasar": ["L5", "L3"],
+      "min": 2000000,
+      "max": 4000000,
+      "hariMin": 7,
+      "hariMax": 12,
+      "demo": [{ "nama": "Panggunggema", "url": "https://panggunggema.vercel.app" }]
+    },
+    {
+      "id": "stok",
+      "nama": "Stok & penjualan (POS ringan)",
+      "kategori": "operasional",
+      "untuk": "Toko & gudang kecil yang stoknya masih di buku.",
+      "isi": ["Catat jual-beli lewat bot/HP", "Peringatan stok menipis", "Rekap harian otomatis"],
+      "dasar": ["L1", "L2"],
+      "min": 2000000,
+      "max": 4000000,
+      "hariMin": 7,
+      "hariMax": 12,
+      "demo": [{ "nama": "LapakHub", "url": "https://lapakhub.vercel.app" }]
+    },
+    {
+      "id": "keuangan",
+      "nama": "Catat keuangan & invoice",
+      "kategori": "operasional",
+      "untuk": "Pemilik usaha yang uangnya tercampur dan tercecer.",
+      "isi": ["Foto struk → tercatat otomatis", "Kategori & sisa anggaran", "Invoice sederhana"],
+      "dasar": ["L1"],
+      "min": 2000000,
+      "max": 3500000,
+      "hariMin": 5,
+      "hariMax": 10,
+      "demo": [{ "nama": "Caku Finance", "url": "https://github.com/Atazyyy/finance-app" }],
+      "catatan": "Bukan pembukuan resmi atau pelaporan pajak."
+    },
+    {
+      "id": "absensi",
+      "nama": "Absensi & izin tim",
+      "kategori": "operasional",
+      "untuk": "Tim 5–50 orang yang absennya masih manual.",
+      "isi": ["Absen & izin lewat bot", "Rekap bulanan otomatis", "Tanpa alat tambahan"],
+      "dasar": ["L1", "L3"],
+      "min": 1500000,
+      "max": 3000000,
+      "hariMin": 5,
+      "hariMax": 9,
+      "demo": [{ "nama": "Absensiva", "url": "https://absensiva.vercel.app" }],
+      "catatan": "Tidak termasuk penggajian (payroll)."
+    },
+    {
+      "id": "helpdesk",
+      "nama": "Helpdesk & tiket keluhan",
+      "kategori": "operasional",
+      "untuk": "Keluhan pelanggan yang sering terlewat.",
+      "isi": ["Keluhan jadi tiket bernomor", "Notifikasi ke tim", "Status bisa dicek pelanggan"],
+      "dasar": ["L2", "L3"],
+      "min": 1500000,
+      "max": 3000000,
+      "hariMin": 5,
+      "hariMax": 9,
+      "demo": [{ "nama": "Tiketara", "url": "https://tiketara.vercel.app" }]
+    },
+    {
+      "id": "proyek",
+      "nama": "Manajemen proyek & tugas",
+      "kategori": "operasional",
+      "untuk": "Tim kecil yang tugasnya tersebar di grup chat.",
+      "isi": ["Papan tugas per proyek", "Tenggat & penanggung jawab", "Laporan tugas telat tiap pagi"],
+      "dasar": ["L2", "L3"],
+      "min": 1500000,
+      "max": 3000000,
+      "hariMin": 5,
+      "hariMax": 9,
+      "demo": [
+        { "nama": "Tugasara", "url": "https://tugasara.vercel.app" },
+        { "nama": "AtaziSpace OS", "url": "https://impartial-headline-1b1.notion.site/AtaziSpace-OS-4050a2f8973080858f2dff5c10f0f37c" }
+      ]
+    },
+    {
+      "id": "form",
+      "nama": "Survei & form otomatis",
+      "kategori": "operasional",
+      "untuk": "Pendaftaran, survei kepuasan, pemesanan via form.",
+      "isi": ["Form → database", "Notifikasi tiap isian masuk", "Rekap otomatis"],
+      "dasar": ["L3"],
+      "min": 500000,
+      "max": 1500000,
+      "hariMin": 2,
+      "hariMax": 4,
+      "demo": [{ "nama": "Surveiva", "url": "https://surveiva.vercel.app" }]
+    },
+    {
+      "id": "dashboard",
+      "nama": "Dashboard penjualan & laporan",
+      "kategori": "operasional",
+      "untuk": "Punya data penjualan tapi tidak pernah sempat dianalisis.",
+      "isi": ["Data kasir dibersihkan otomatis", "Grafik per cabang & produk", "Laporan mingguan ke email/Telegram"],
+      "dasar": ["L6"],
+      "min": 3000000,
+      "max": 6000000,
+      "hariMin": 7,
+      "hariMax": 14,
+      "demo": [{ "nama": "Tanamanies Analytics", "url": "https://tanamanies-cafe-analytics.streamlit.app" }]
+    },
+    {
+      "id": "lms",
+      "nama": "Kelas online mini",
+      "kategori": "edukasi",
+      "untuk": "Mentor, kursus, dan komunitas belajar.",
+      "isi": ["Materi + kuis", "Progres tiap peserta", "Sertifikat sederhana"],
+      "dasar": ["L6"],
+      "min": 5000000,
+      "max": 9000000,
+      "hariMin": 14,
+      "hariMax": 21,
+      "demo": [
+        { "nama": "Belajiva", "url": "https://belajiva.vercel.app" },
+        { "nama": "PromptCraft", "url": "https://promptcraft-pink.vercel.app" }
+      ]
+    },
+    {
+      "id": "blog",
+      "nama": "Website + blog",
+      "kategori": "edukasi",
+      "untuk": "Usaha yang ingin dicari lewat Google dengan artikel.",
+      "isi": ["Halaman utama + blog", "Tulis artikel tanpa kode", "Struktur rapi untuk SEO"],
+      "dasar": ["L5"],
+      "min": 2000000,
+      "max": 4000000,
+      "hariMin": 7,
+      "hariMax": 12,
+      "demo": [
+        { "nama": "Tulisva", "url": "https://tulisva.vercel.app" },
+        { "nama": "Wartara", "url": "https://wartara.vercel.app" }
+      ]
+    },
+    {
+      "id": "bimbel",
+      "nama": "Absensi & nilai les/bimbel",
+      "kategori": "edukasi",
+      "untuk": "Les privat, bimbel, dan sekolah nonformal kecil.",
+      "isi": ["Absensi siswa", "Input nilai & rapor sederhana", "Info ke orang tua via WA"],
+      "dasar": ["L6"],
+      "min": 3000000,
+      "max": 6000000,
+      "hariMin": 10,
+      "hariMax": 18,
+      "demo": [{ "nama": "Sisvara", "url": "https://sisvara.vercel.app" }]
+    }
+  ],
+  "segera": [
+    { "nama": "ERP mini", "demo": "https://niagava.vercel.app" },
+    { "nama": "Logistik & ekspedisi", "demo": "https://kirimva.vercel.app" },
+    { "nama": "Marketplace multi-toko", "demo": "https://dagangara.vercel.app" },
+    { "nama": "Ride-hailing", "demo": "https://jemputa.vercel.app" },
+    { "nama": "Media sosial", "demo": "https://saparia.vercel.app" },
+    { "nama": "Forum tanya-jawab", "demo": "https://diskusiva.vercel.app" },
+    { "nama": "Dompet digital", "demo": "https://saldoara.vercel.app" },
+    { "nama": "Crowdfunding", "demo": "https://galangva.vercel.app" },
+    { "nama": "Telemedicine", "demo": "https://lekasva.vercel.app" },
+    { "nama": "Manajemen armada", "demo": "https://otoara.vercel.app" },
+    { "nama": "Lelang online", "demo": "https://bidvara.vercel.app" },
+    { "nama": "Portal lowongan", "demo": "https://rekrutara.vercel.app" },
+    { "nama": "Portal properti", "demo": "https://huniva.vercel.app" },
+    { "nama": "SaaS multi-tenant", "demo": "https://awanusa.vercel.app" },
+    { "nama": "Food delivery", "demo": null }
   ],
   "tambahan": [
     { "kode": "A1", "nama": "Integrasi AI (baca struk, ringkasan, klasifikasi)", "min": 500000, "max": 1000000 },
     { "kode": "A2", "nama": "Laporan harian/mingguan otomatis", "min": 300000, "max": 500000 },
     { "kode": "A3", "nama": "Pelatihan tim (online, 1 sesi)", "min": 300000, "max": 750000 },
     { "kode": "A4", "nama": "SOP & dokumentasi pemakaian", "min": 250000, "max": 250000 },
-    { "kode": "A5", "nama": "Domain + hosting 1 tahun", "min": 750000, "max": 1500000, "hanyaUntuk": ["L5", "L6"] }
+    { "kode": "A5", "nama": "Domain + hosting 1 tahun", "min": 750000, "max": 1500000, "hanyaUntuk": ["L5", "L6"] },
+    { "kode": "A6", "nama": "Desain logo sederhana", "min": 300000, "max": 750000 },
+    { "kode": "A7", "nama": "Penulisan teks halaman (copywriting)", "min": 250000, "max": 500000, "hanyaUntuk": ["L5", "L6"] },
+    { "kode": "A8", "nama": "Setup Google Business Profile", "min": 150000, "max": 300000 },
+    { "kode": "A9", "nama": "Tiket / kode QR otomatis", "min": 300000, "max": 500000 },
+    { "kode": "A10", "nama": "Link pembayaran online (Xendit/Midtrans)", "min": 500000, "max": 1000000 },
+    { "kode": "A11", "nama": "Pindah data lama dari Excel/buku", "min": 300000, "max": 1000000 }
   ],
   "pengali": {
     "diskonMultiLayanan": 0.9,

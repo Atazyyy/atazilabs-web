@@ -17,10 +17,14 @@ npm run build
 
 | Mau ubah | File |
 |---|---|
-| Harga, layanan, add-on, diskon, paket perawatan | `src/data/layanan.json` |
+| Harga, layanan, 17 paket solusi + demo, add-on, "segera hadir", biaya bulanan, perawatan | `src/data/layanan.json` |
 | Nomor WhatsApp, link sosial media, email | `src/config.ts` |
 | Logika hitung estimasi | `src/lib/estimasi.ts` (+ tesnya di `estimasi.test.ts`) |
 | Teks halaman (hero, FAQ, contoh karya) | `src/App.tsx` |
+
+## Brief online
+
+Form 4 langkah di bagian `#brief`. Draf tersimpan di browser, ada jebakan bot (honeypot). Kalau `VITE_SUPABASE_URL` & `VITE_SUPABASE_ANON_KEY` diisi (lihat `.env.example`), brief tersimpan ke tabel `brief` di Supabase dan muncul di dashboard AtaziLabs Studio → *Brief masuk*. Tanpa itu, brief tetap bisa dikirim lewat WhatsApp atau diunduh.
 
 ## Aturan kalkulator
 
@@ -29,7 +33,9 @@ npm run build
 - Dibulatkan ke Rp50.000 terdekat.
 - Durasi = layanan terlama + 2 hari per layanan lain.
 - Web app custom: angka disembunyikan, diarahkan ke konsultasi.
-- Domain + hosting hanya bisa dipilih bersama landing page / web app.
+- Domain + hosting dan copywriting hanya bisa dipilih bersama landing page / web app (termasuk lewat paket solusi).
+- Paket solusi dihitung seperti satu layanan (ikut diskon 2+ kebutuhan).
+- Biaya bulanan = biaya pihak ketiga per layanan dasar (tidak dihitung dobel) + paket perawatan.
 
 ---
 
