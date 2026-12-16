@@ -1,0 +1,85 @@
+{
+  "layanan": [
+    {
+      "kode": "L1",
+      "nama": "Bot Telegram / WhatsApp",
+      "manfaat": "Order, rekap, pengingat, dan laporan jalan sendiri lewat chat.",
+      "ikon": "💬",
+      "min": 1500000,
+      "max": 2500000,
+      "hariMin": 5,
+      "hariMax": 7
+    },
+    {
+      "kode": "L2",
+      "nama": "Workspace Notion",
+      "manfaat": "CRM, pipeline order, dan dashboard klien di satu tempat yang rapi.",
+      "ikon": "🗂️",
+      "min": 1000000,
+      "max": 2500000,
+      "hariMin": 4,
+      "hariMax": 7
+    },
+    {
+      "kode": "L3",
+      "nama": "Otomasi alur kerja",
+      "manfaat": "Form → database → notifikasi, tanpa salin-tempel manual. Harga per alur.",
+      "ikon": "⚙️",
+      "min": 500000,
+      "max": 1500000,
+      "hariMin": 2,
+      "hariMax": 4,
+      "perUnit": "alur"
+    },
+    {
+      "kode": "L4",
+      "nama": "Chatbot AI",
+      "manfaat": "Menjawab pertanyaan pelanggan dari FAQ dan dokumen bisnis kamu, 24 jam.",
+      "ikon": "🤖",
+      "min": 2500000,
+      "max": 5000000,
+      "hariMin": 7,
+      "hariMax": 14
+    },
+    {
+      "kode": "L5",
+      "nama": "Landing page",
+      "manfaat": "Satu halaman jualan yang cepat, rapi di HP, dan formnya langsung terhubung.",
+      "ikon": "🌐",
+      "min": 1000000,
+      "max": 3000000,
+      "hariMin": 5,
+      "hariMax": 10
+    },
+    {
+      "kode": "L6",
+      "nama": "Web app custom",
+      "manfaat": "Aplikasi kecil sesuai cara kerja tim kamu. Dibahas lewat konsultasi.",
+      "ikon": "🧩",
+      "min": 5000000,
+      "max": null,
+      "hariMin": null,
+      "hariMax": null,
+      "konsultasi": true
+    }
+  ],
+  "tambahan": [
+    { "kode": "A1", "nama": "Integrasi AI (baca struk, ringkasan, klasifikasi)", "min": 500000, "max": 1000000 },
+    { "kode": "A2", "nama": "Laporan harian/mingguan otomatis", "min": 300000, "max": 500000 },
+    { "kode": "A3", "nama": "Pelatihan tim (online, 1 sesi)", "min": 300000, "max": 750000 },
+    { "kode": "A4", "nama": "SOP & dokumentasi pemakaian", "min": 250000, "max": 250000 },
+    { "kode": "A5", "nama": "Domain + hosting 1 tahun", "min": 750000, "max": 1500000, "hanyaUntuk": ["L5", "L6"] }
+  ],
+  "pengali": {
+    "diskonMultiLayanan": 0.9,
+    "minimalLayananUntukDiskon": 2,
+    "kilat": 1.25,
+    "pembulatan": 50000,
+    "tambahHariPerLayanan": 2
+  },
+  "perawatan": [
+    { "nama": "Basic", "harga": 300000, "isi": ["Pemantauan rutin", "Perbaikan error"] },
+    { "nama": "Standar", "harga": 500000, "isi": ["Semua isi Basic", "1 revisi kecil per bulan"] },
+    { "nama": "Pro", "harga": 1000000, "isi": ["Semua isi Standar", "1 alur/fitur kecil baru per bulan", "Laporan bulanan"] }
+  ]
+}

@@ -1,0 +1,52 @@
+import { describe, expect, it } from 'vitest'
+import { bulatkan, hitungEstimasi, rupiah, rupiahSingkat } from './estimasi'
+
+describe('hitungEstimasi', () => {
+  it('kosong kalau belum ada layanan', () => {
+    expect(hitungEstimasi({ layanan: {}, tambahan: ['A2'], kilat: false })).toEqual({ jenis: 'kosong' })
+  })
+
+  it('satu layanan tanpa diskon', () => {
+    const h = hitungEstimasi({ layanan: { L1: 1 }, tambahan: [], kilat: false })
+    expect(h).toMatchObject({ jenis: 'kisaran', min: 1_500_000, max: 2_500_000, hariMin: 5, hariMax: 7, diskonMultiLayanan: false })
+  })
+
+  it('contoh di playbook: L1 + L2 + A2 → Rp2.500.000 – Rp4.950.000', () => {
+    const h = hitungEstimasi({ layanan: { L1: 1, L2: 1 }, tambahan: ['A2'], kilat: false })
+    expect(h).toMatchObject({ jenis: 'kisaran', min: 2_500_000, max: 4_950_000, diskonMultiLayanan: true, hariMin: 7, hariMax: 9 })
+  })
+
+  it('kilat menambah 25%', () => {
+    const h = hitungEstimasi({ layanan: { L1: 1 }, tambahan: [], kilat: true })
+    expect(h).toMatchObject({ min: 1_900_000, max: 3_150_000 }) // 1.875.000 → 1,9 jt; 3.125.000 → 3,15 jt
+  })
+
+  it('L3 dihitung per alur', () => {
+    const h = hitungEstimasi({ layanan: { L3: 3 }, tambahan: [], kilat: false })
+    expect(h).toMatchObject({ min: 1_500_000, max: 4_500_000, diskonMultiLayanan: false })
+  })
+
+  it('L6 menyembunyikan angka', () => {
+    const h = hitungEstimasi({ layanan: { L1: 1, L6: 1 }, tambahan: [], kilat: false })
+    expect(h).toEqual({ jenis: 'konsultasi', mulaiDari: 5_000_000 })
+  })
+
+  it('A5 diabaikan kalau tidak ada L5/L6', () => {
+    const tanpa = hitungEstimasi({ layanan: { L1: 1 }, tambahan: ['A5'], kilat: false })
+    expect(tanpa).toMatchObject({ min: 1_500_000, max: 2_500_000 })
+    const dengan = hitungEstimasi({ layanan: { L5: 1 }, tambahan: ['A5'], kilat: false })
+    expect(dengan).toMatchObject({ min: 1_750_000, max: 4_500_000 })
+  })
+})
+
+describe('format', () => {
+  it('bulatkan ke 50 rb', () => {
+    expect(bulatkan(2_520_000)).toBe(2_500_000)
+    expect(bulatkan(2_530_000)).toBe(2_550_000)
+  })
+  it('rupiah', () => {
+    expect(rupiah(2_500_000)).toBe('Rp2.500.000')
+    expect(rupiahSingkat(1_500_000)).toBe('1,5 jt')
+    expect(rupiahSingkat(500_000)).toBe('500 rb')
+  })
+})
