@@ -26,7 +26,7 @@ import { IKON_LAYANAN } from "./ikon";
 import { TombolWA } from "./TombolWA";
 
 const BARIS =
-  "text-xs font-semibold tracking-[0.18em] text-emerald-300 uppercase";
+  "text-xs font-semibold tracking-[0.18em] text-lime-300 uppercase";
 
 export function Kalkulator() {
   const { p, setP, toggleSolusi } = usePilihan();
@@ -110,12 +110,12 @@ export function Kalkulator() {
                             onClick={() => toggleSolusi(s.id)}
                             className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm transition ${
                               aktif
-                                ? "border-emerald-300 bg-emerald-300/10 text-white"
+                                ? "border-lime-300 bg-lime-300/10 text-white"
                                 : "border-white/10 text-slate-300 hover:border-white/25"
                             }`}
                           >
                             {aktif ? (
-                              <Check className="size-3.5 text-emerald-300" />
+                              <Check className="size-3.5 text-lime-300" />
                             ) : (
                               <Plus className="size-3.5 text-slate-500" />
                             )}
@@ -150,7 +150,7 @@ export function Kalkulator() {
                       />
                       <span
                         aria-hidden
-                        className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border transition peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-300 ${aktif ? "border-emerald-300 bg-emerald-300 text-slate-950" : "border-white/25"}`}
+                        className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border transition peer-focus-visible:ring-2 peer-focus-visible:ring-lime-300 ${aktif ? "border-lime-300 bg-lime-300 text-slate-950" : "border-white/25"}`}
                       >
                         {aktif && (
                           <Check className="size-3.5" strokeWidth={3} />
@@ -158,7 +158,7 @@ export function Kalkulator() {
                       </span>
                       <span className="flex-1">
                         <span className="flex items-center gap-2 font-semibold text-white">
-                          {Ikon && <Ikon className="size-4 text-emerald-300" />}{" "}
+                          {Ikon && <Ikon className="size-4 text-lime-300" />}{" "}
                           {l.nama}
                         </span>
                         <span className="text-sm text-slate-400">
@@ -176,7 +176,7 @@ export function Kalkulator() {
                         <button
                           type="button"
                           onClick={() => ubahJumlah(l.kode, -1)}
-                          className="grid size-7 place-items-center rounded-full border border-white/15 hover:border-emerald-300"
+                          className="grid size-7 place-items-center rounded-full border border-white/15 hover:border-lime-300"
                           aria-label={`Kurangi ${perUnit}`}
                         >
                           <Minus className="size-3.5" />
@@ -187,7 +187,7 @@ export function Kalkulator() {
                         <button
                           type="button"
                           onClick={() => ubahJumlah(l.kode, 1)}
-                          className="grid size-7 place-items-center rounded-full border border-white/15 hover:border-emerald-300"
+                          className="grid size-7 place-items-center rounded-full border border-white/15 hover:border-lime-300"
                           aria-label={`Tambah ${perUnit}`}
                         >
                           <Plus className="size-3.5" />
@@ -210,7 +210,7 @@ export function Kalkulator() {
               return (
                 <label
                   key={t.kode}
-                  className={`kaca flex items-start justify-between gap-3 rounded-xl px-4 py-3 transition ${aktif ? "border-emerald-300/50 bg-emerald-400/5" : ""} ${tersedia ? "cursor-pointer hover:border-white/20" : "cursor-not-allowed opacity-40"}`}
+                  className={`kaca flex items-start justify-between gap-3 rounded-xl px-4 py-3 transition ${aktif ? "border-lime-300/50 bg-lime-400/5" : ""} ${tersedia ? "cursor-pointer hover:border-white/20" : "cursor-not-allowed opacity-40"}`}
                 >
                   <span className="flex items-start gap-3">
                     <input
@@ -218,7 +218,7 @@ export function Kalkulator() {
                       disabled={!tersedia}
                       checked={aktif}
                       onChange={() => toggleTambahan(t.kode)}
-                      className="mt-1 size-4 accent-emerald-400"
+                      className="mt-1 size-4 accent-lime-400"
                     />
                     <span className="text-sm text-slate-200">
                       {t.nama}
@@ -275,7 +275,7 @@ export function Kalkulator() {
                   role="radio"
                   aria-checked={aktif}
                   onClick={() => setP((s) => ({ ...s, perawatan: nama }))}
-                  className={`rounded-full border px-3.5 py-2 text-sm transition ${aktif ? "border-emerald-300 bg-emerald-300/10 text-white" : "border-white/10 text-slate-400 hover:border-white/25"}`}
+                  className={`rounded-full border px-3.5 py-2 text-sm transition ${aktif ? "border-lime-300 bg-lime-300/10 text-white" : "border-white/10 text-slate-400 hover:border-white/25"}`}
                 >
                   {nama
                     ? `Perawatan ${nama} · ${rupiahSingkat(harga!)}/bln`
@@ -290,7 +290,7 @@ export function Kalkulator() {
       <aside className="lg:sticky lg:top-24 lg:self-start">
         <div className="relative">
           <div
-            className="absolute -inset-1 rounded-[1.75rem] bg-gradient-to-br from-emerald-400/40 via-green-300/20 to-emerald-800/40 blur-xl"
+            className="absolute -inset-1 rounded-[1.75rem] bg-gradient-to-br from-lime-400/40 via-lime-200/20 to-lime-900/40 blur-xl"
             aria-hidden
           />
           <div
@@ -414,7 +414,7 @@ export function Kalkulator() {
                   })()
                 )}
                 <p className="mt-3 flex items-center gap-2 text-sm text-slate-300">
-                  <Clock className="size-4 text-emerald-300" /> {hasil.hariMin}–
+                  <Clock className="size-4 text-lime-300" /> {hasil.hariMin}–
                   {hasil.hariMax} hari kerja
                   {(p.bayar ?? "sekali") === "sekali" && " · DP 50%"}
                 </p>
@@ -487,7 +487,7 @@ export function Kalkulator() {
               <button
                 type="button"
                 onClick={() => gulirKe("brief")}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-400 to-green-300 px-6 py-3 font-semibold text-slate-950 shadow-lg shadow-emerald-500/25 transition hover:brightness-110"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-lime-300 px-6 py-3 font-semibold text-slate-950 shadow-lg shadow-lime-500/25 transition hover:brightness-110"
               >
                 Lanjut isi brief (5 menit) <ArrowRight className="size-4" />
               </button>

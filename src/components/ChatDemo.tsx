@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { Bot, CheckCheck } from 'lucide-react'
 
 type Pesan = { dari: 'pelanggan' | 'bot' | 'jam'; teks: string; jeda: number }
@@ -12,34 +12,40 @@ const SKENARIO: Pesan[] = [
   { dari: 'bot', teks: '📊 Rekap hari ini\n23 order · Rp2.140.000\n⚠️ Stok sosis tinggal 4', jeda: 1800 },
 ]
 
-function semuaLangsung() {
-  return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const KUERI = '(prefers-reduced-motion: reduce)'
+const langganan = (ubah: () => void) => {
+  const mq = window.matchMedia(KUERI)
+  mq.addEventListener('change', ubah)
+  return () => mq.removeEventListener('change', ubah)
 }
 
 /** Mockup chat WhatsApp yang berjalan sendiri: menunjukkan bot mencatat order & mengirim rekap. */
 export function ChatDemo() {
-  const [tampil, setTampil] = useState(() => (semuaLangsung() ? SKENARIO.length : 0))
+  // Pengguna yang memilih "kurangi gerakan" langsung melihat semua pesan. Di server dianggap false (aman untuk prerender).
+  const kurangiGerak = useSyncExternalStore(langganan, () => window.matchMedia(KUERI).matches, () => false)
+  const [jalan, setJalan] = useState(0)
+  const tampil = kurangiGerak ? SKENARIO.length : jalan
 
   useEffect(() => {
-    if (semuaLangsung()) return
-    const berikut = tampil < SKENARIO.length ? SKENARIO[tampil].jeda : 4500
-    const t = setTimeout(() => setTampil((n) => (n >= SKENARIO.length ? 0 : n + 1)), berikut)
+    if (kurangiGerak) return
+    const berikut = jalan < SKENARIO.length ? SKENARIO[jalan].jeda : 4500
+    const t = setTimeout(() => setJalan((n) => (n >= SKENARIO.length ? 0 : n + 1)), berikut)
     return () => clearTimeout(t)
-  }, [tampil])
+  }, [jalan, kurangiGerak])
 
   const mengetik = tampil < SKENARIO.length && SKENARIO[tampil].dari === 'bot'
 
   return (
     <div className='relative mx-auto w-full max-w-sm'>
-      <div className='absolute -inset-8 rounded-[3rem] bg-gradient-to-br from-emerald-500/30 via-green-400/20 to-emerald-800/30 blur-3xl anim-denyut' aria-hidden />
+      <div className='absolute -inset-8 rounded-[3rem] bg-gradient-to-br from-lime-500/30 via-lime-300/20 to-lime-900/30 blur-3xl anim-denyut' aria-hidden />
       <div className='anim-melayang relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#0b141a] shadow-2xl shadow-black/60'>
         <div className='flex items-center gap-3 border-b border-white/5 bg-[#1f2c34] px-4 py-3'>
-          <span className='grid size-9 place-items-center rounded-full bg-gradient-to-br from-emerald-400 to-green-400 text-slate-950'>
+          <span className='grid size-9 place-items-center rounded-full bg-gradient-to-br from-lime-400 to-lime-300 text-slate-950'>
             <Bot className='size-5' />
           </span>
           <div className='leading-tight'>
             <p className='text-sm font-semibold text-white'>Toko Frozen (contoh)</p>
-            <p className='text-xs text-emerald-300'>{mengetik ? 'bot sedang mengetik…' : 'online · dibalas otomatis'}</p>
+            <p className='text-xs text-lime-300'>{mengetik ? 'bot sedang mengetik…' : 'online · dibalas otomatis'}</p>
           </div>
         </div>
 

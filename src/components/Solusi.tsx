@@ -42,12 +42,16 @@ export function Solusi() {
               <article
                 className={`group flex h-full flex-col rounded-2xl p-6 transition duration-300 ${dipilih ? 'bingkai-glow' : 'kaca hover:border-white/20'}`}
               >
-                <h3 className='text-lg font-semibold text-white'>{s.nama}</h3>
+                <h3 className='text-lg font-semibold text-white'>
+                  <a href={`/solusi/${s.id}/`} className='transition hover:text-lime-200'>
+                    {s.nama}
+                  </a>
+                </h3>
                 <p className='mt-1 text-sm text-slate-400'>{s.untuk}</p>
                 <ul className='mt-4 space-y-1.5 text-sm text-slate-300'>
                   {s.isi.map((x) => (
                     <li key={x} className='flex gap-2'>
-                      <Check className='mt-0.5 size-4 shrink-0 text-emerald-300' /> {x}
+                      <Check className='mt-0.5 size-4 shrink-0 text-lime-300' /> {x}
                     </li>
                   ))}
                 </ul>
@@ -55,7 +59,7 @@ export function Solusi() {
 
                 <div className='mt-auto pt-6'>
                   <div className='flex items-baseline justify-between gap-2'>
-                    <p className='font-semibold text-emerald-300'>
+                    <p className='font-semibold text-lime-300'>
                       {rupiahSingkat(s.min)} – {rupiahSingkat(s.max)}
                     </p>
                     <p className='flex items-center gap-1 text-xs text-slate-500'>
@@ -63,6 +67,9 @@ export function Solusi() {
                     </p>
                   </div>
                   <div className='mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/5 pt-4 text-sm'>
+                    <a href={`/solusi/${s.id}/`} className='font-semibold text-white underline-offset-4 hover:underline'>
+                      Detail
+                    </a>
                     {s.demo.map((d) => (
                       <a
                         key={d.url}
@@ -80,7 +87,7 @@ export function Solusi() {
                         if (!dipilih) toggleSolusi(s.id)
                         gulirKe('kalkulator')
                       }}
-                      className='ml-auto inline-flex items-center gap-1 font-semibold text-emerald-300 hover:text-emerald-200'
+                      className='ml-auto inline-flex items-center gap-1 font-semibold text-lime-300 hover:text-lime-200'
                     >
                       {dipilih ? <Check className='size-4' /> : <Plus className='size-4' />} {dipilih ? 'Dipilih' : 'Hitung'}
                     </button>
@@ -117,7 +124,7 @@ export function SegeraHadir({ onDaftar }: { onDaftar: (nama: string) => void }) 
           <button
             type='button'
             onClick={() => onDaftar(s.nama)}
-            className='rounded-full bg-emerald-400/10 px-2.5 py-0.5 text-xs text-emerald-300 transition hover:bg-emerald-400/20'
+            className='rounded-full bg-lime-400/10 px-2.5 py-0.5 text-xs text-lime-300 transition hover:bg-lime-400/20'
           >
             kabari saya
           </button>
