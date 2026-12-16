@@ -93,6 +93,7 @@ const FAQ = [
   },
   { t: 'Berapa lama pengerjaan?', j: 'Umumnya 2–14 hari kerja, tergantung solusinya. Perkiraannya muncul di kalkulator, dan dipastikan lagi di penawaran.' },
   { t: 'Ada biaya bulanan?', j: 'Kadang ada, misalnya biaya pesan WhatsApp resmi atau langganan tools. Rinciannya terlihat di kalkulator dan dibayar langsung ke penyedianya. Paket perawatan dari kami opsional.' },
+  { t: 'Bisa dicicil atau langganan?', j: 'Bisa. Pilih "Langganan 12 bln" di kalkulator: bayar setup 40% di awal, sisanya dicicil per bulan dan sudah termasuk perawatan. Setelah 12 bulan sistem sepenuhnya milikmu.' },
   { t: 'Data usaha saya aman?', j: 'Akun-akun (Notion, Google, Meta) dibuat atas nama kamu, kami cukup diundang. Kami tidak meminta kata sandi, dan nomor WhatsApp utama hanya dihubungkan lewat jalur resmi Meta supaya tidak diblokir.' },
   { t: 'Saya nggak paham teknis, bisa?', j: 'Bisa. Semuanya dijelaskan dengan bahasa sehari-hari, dan kamu dapat SOP serta sesi pelatihan kalau perlu.' },
   { t: 'Pembayarannya bagaimana?', j: '50% di awal, 50% saat serah terima. Pekerjaan dimulai setelah DP diterima, dan semua tagihan disertai invoice resmi.' },
@@ -101,7 +102,7 @@ const FAQ = [
 function Judul({ label, judul, sub, tengah }: { label: string; judul: React.ReactNode; sub?: string; tengah?: boolean }) {
   return (
     <Muncul className={`mb-12 max-w-2xl ${tengah ? 'mx-auto text-center' : ''}`}>
-      <p className='text-xs font-semibold tracking-[0.2em] text-teal-300 uppercase'>{label}</p>
+      <p className='text-xs font-semibold tracking-[0.2em] text-emerald-300 uppercase'>{label}</p>
       <h2 className='mt-3 text-3xl font-bold tracking-tight text-balance text-white sm:text-4xl'>{judul}</h2>
       {sub && <p className='mt-4 text-lg text-slate-400'>{sub}</p>}
     </Muncul>
@@ -139,8 +140,8 @@ export default function App() {
       <div className='relative min-h-screen overflow-x-clip bg-dasar text-slate-300'>
         <div className='pointer-events-none absolute inset-x-0 top-0 h-[900px]' aria-hidden>
           <div className='latar-grid absolute inset-0' />
-          <div className='absolute top-[-10%] left-[-10%] h-[520px] w-[520px] rounded-full bg-teal-500/20 blur-[120px]' />
-          <div className='absolute top-[5%] right-[-10%] h-[480px] w-[480px] rounded-full bg-violet-600/20 blur-[120px]' />
+          <div className='absolute top-[-10%] left-[-10%] h-[520px] w-[520px] rounded-full bg-emerald-500/20 blur-[120px]' />
+          <div className='absolute top-[5%] right-[-10%] h-[480px] w-[480px] rounded-full bg-emerald-900/20 blur-[120px]' />
         </div>
 
         <header className='sticky top-0 z-30 border-b border-white/5 bg-dasar/70 backdrop-blur-xl'>
@@ -155,7 +156,7 @@ export default function App() {
             </div>
             <a
               href='#brief'
-              className='rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-teal-100'
+              className='rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-emerald-100'
             >
               Isi brief
             </a>
@@ -166,7 +167,7 @@ export default function App() {
           {/* Hero */}
           <section className='mx-auto grid max-w-6xl items-center gap-14 px-5 pt-16 pb-20 lg:grid-cols-[1.15fr_1fr] lg:pt-24'>
             <Muncul>
-              <p className='kaca inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium text-teal-200'>
+              <p className='kaca inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium text-emerald-200'>
                 <Sparkles className='size-4' /> Studio otomasi & software · Bandung
               </p>
               <h1 className='mt-6 text-4xl leading-[1.08] font-extrabold tracking-tight text-white sm:text-6xl'>
@@ -180,13 +181,13 @@ export default function App() {
               <div className='mt-9 flex flex-wrap gap-3'>
                 <a
                   href='#solusi'
-                  className='inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-teal-400 to-cyan-400 px-6 py-3 font-semibold text-slate-950 shadow-lg shadow-teal-500/25 transition hover:brightness-110'
+                  className='inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-400 to-green-300 px-6 py-3 font-semibold text-slate-950 shadow-lg shadow-emerald-500/25 transition hover:brightness-110'
                 >
                   <LayoutGrid className='size-4' /> Lihat solusi & demo
                 </a>
                 <a
                   href='#kalkulator'
-                  className='inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 font-semibold text-white transition hover:border-teal-300/60 hover:bg-white/10'
+                  className='inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 font-semibold text-white transition hover:border-emerald-300/60 hover:bg-white/10'
                 >
                   <Calculator className='size-4' /> Hitung estimasi
                 </a>
@@ -211,7 +212,7 @@ export default function App() {
               <div className='anim-geser flex w-max gap-10'>
                 {[...TOOLS, ...TOOLS].map((t, i) => (
                   <span key={i} className='flex items-center gap-2 text-sm font-medium whitespace-nowrap text-slate-500' aria-hidden={i >= TOOLS.length}>
-                    <span className='size-1.5 rounded-full bg-teal-400/70' /> {t}
+                    <span className='size-1.5 rounded-full bg-emerald-400/70' /> {t}
                   </span>
                 ))}
               </div>
@@ -238,7 +239,7 @@ export default function App() {
 
           {/* Solusi */}
           <section id='solusi' className='relative scroll-mt-20 py-24'>
-            <div className='pointer-events-none absolute top-1/4 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-teal-500/10 blur-[120px]' aria-hidden />
+            <div className='pointer-events-none absolute top-1/4 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-[120px]' aria-hidden />
             <div className='relative mx-auto max-w-6xl px-5'>
               <Judul
                 label='Solusi'
@@ -268,22 +269,22 @@ export default function App() {
               <div className='grid gap-6 md:grid-cols-2'>
                 {KARYA.map((k, i) => (
                   <Muncul key={k.nama} jeda={(i % 2) * 120}>
-                    <article className='kaca group grid h-full overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1 hover:border-teal-300/40 sm:grid-cols-[1fr_1.1fr]'>
-                      <div className='relative min-h-44 border-b border-white/5 bg-gradient-to-br from-teal-500/15 via-slate-900 to-violet-600/15 sm:border-r sm:border-b-0'>
+                    <article className='kaca group grid h-full overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1 hover:border-emerald-300/40 sm:grid-cols-[1fr_1.1fr]'>
+                      <div className='relative min-h-44 border-b border-white/5 bg-gradient-to-br from-emerald-500/15 via-slate-900 to-emerald-900/15 sm:border-r sm:border-b-0'>
                         <k.Mock />
                       </div>
                       <div className='flex flex-col p-6'>
-                        <p className='text-xs font-semibold tracking-wide text-teal-300 uppercase'>{k.jenis}</p>
+                        <p className='text-xs font-semibold tracking-wide text-emerald-300 uppercase'>{k.jenis}</p>
                         <h3 className='mt-1 text-lg font-semibold text-white'>{k.nama}</h3>
                         <p className='mt-2 text-sm text-slate-400'>{k.isi}</p>
                         <ul className='mt-4 flex-1 space-y-1 text-sm text-slate-300'>
                           {k.angka.map((a) => (
                             <li key={a} className='flex items-center gap-2'>
-                              <span className='size-1.5 rounded-full bg-teal-300' /> {a}
+                              <span className='size-1.5 rounded-full bg-emerald-300' /> {a}
                             </li>
                           ))}
                         </ul>
-                        <a href={k.link} target='_blank' rel='noopener noreferrer' className='mt-5 inline-flex items-center gap-1 text-sm font-semibold text-teal-300 hover:text-teal-200'>
+                        <a href={k.link} target='_blank' rel='noopener noreferrer' className='mt-5 inline-flex items-center gap-1 text-sm font-semibold text-emerald-300 hover:text-emerald-200'>
                           Buka <ArrowUpRight className='size-4' />
                         </a>
                       </div>
@@ -301,9 +302,9 @@ export default function App() {
               {LANGKAH.map((s, i) => (
                 <Muncul key={s.judul} jeda={i * 100}>
                   <li className='kaca relative h-full rounded-2xl p-6'>
-                    <span className='relative grid size-12 place-items-center rounded-xl bg-gradient-to-br from-teal-400 to-cyan-500 text-slate-950 shadow-lg shadow-teal-500/30'>
+                    <span className='relative grid size-12 place-items-center rounded-xl bg-gradient-to-br from-emerald-400 to-green-400 text-slate-950 shadow-lg shadow-emerald-500/30'>
                       <s.ikon className='size-5' />
-                      <span className='absolute -top-2 -right-2 grid size-6 place-items-center rounded-full bg-dasar text-xs font-bold text-teal-300 ring-1 ring-teal-300/40'>
+                      <span className='absolute -top-2 -right-2 grid size-6 place-items-center rounded-full bg-dasar text-xs font-bold text-emerald-300 ring-1 ring-emerald-300/40'>
                         {i + 1}
                       </span>
                     </span>
@@ -317,7 +318,7 @@ export default function App() {
 
           {/* Brief */}
           <section id='brief' className='relative scroll-mt-16 py-24'>
-            <div className='pointer-events-none absolute top-1/3 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-violet-600/10 blur-[120px]' aria-hidden />
+            <div className='pointer-events-none absolute top-1/3 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-emerald-900/10 blur-[120px]' aria-hidden />
             <div className='relative mx-auto max-w-3xl px-5'>
               <Judul
                 label='Brief proyek'
@@ -335,7 +336,7 @@ export default function App() {
           <section className='border-y border-white/5 bg-white/[0.015] py-24'>
             <div className='mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-[1fr_1.2fr]'>
               <Muncul>
-                <p className='text-xs font-semibold tracking-[0.2em] text-teal-300 uppercase'>Siapa di balik AtaziLabs</p>
+                <p className='text-xs font-semibold tracking-[0.2em] text-emerald-300 uppercase'>Siapa di balik AtaziLabs</p>
                 <h2 className='mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl'>Dikerjakan langsung, bukan dilempar ke pihak lain.</h2>
                 <p className='mt-5 text-lg text-slate-400'>
                   AtaziLabs dijalankan oleh Agni Miftah Fauzi, sarjana Teknik Elektro UIN Sunan Gunung Djati Bandung. Terbiasa membangun dari perangkat keras sampai AI, dan
@@ -393,7 +394,7 @@ export default function App() {
                 {FAQ.map((f, i) => {
                   const buka = faqBuka === i
                   return (
-                    <div key={f.t} className={`kaca rounded-2xl transition ${buka ? 'border-teal-300/30' : ''}`}>
+                    <div key={f.t} className={`kaca rounded-2xl transition ${buka ? 'border-emerald-300/30' : ''}`}>
                       <button
                         type='button'
                         onClick={() => setFaqBuka(buka ? null : i)}
@@ -401,7 +402,7 @@ export default function App() {
                         className='flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-semibold text-white'
                       >
                         {f.t}
-                        <ChevronDown className={`size-5 shrink-0 text-teal-300 transition duration-300 ${buka ? 'rotate-180' : ''}`} />
+                        <ChevronDown className={`size-5 shrink-0 text-emerald-300 transition duration-300 ${buka ? 'rotate-180' : ''}`} />
                       </button>
                       {buka && <p className='px-6 pb-5 text-slate-400'>{f.j}</p>}
                     </div>
@@ -415,7 +416,7 @@ export default function App() {
           <section className='mx-auto max-w-6xl px-5 pb-24'>
             <Muncul>
               <div className='relative overflow-hidden rounded-[2rem] border border-white/10 px-6 py-16 text-center sm:px-12'>
-                <div className='absolute inset-0 bg-gradient-to-br from-teal-500/25 via-cyan-500/10 to-violet-600/25' aria-hidden />
+                <div className='absolute inset-0 bg-gradient-to-br from-emerald-500/25 via-green-400/10 to-emerald-900/25' aria-hidden />
                 <div className='latar-grid absolute inset-0 opacity-60' aria-hidden />
                 <div className='relative'>
                   <h2 className='mx-auto max-w-2xl text-3xl font-bold tracking-tight text-white sm:text-5xl'>
@@ -423,7 +424,7 @@ export default function App() {
                   </h2>
                   <p className='mx-auto mt-5 max-w-xl text-lg text-slate-300'>Ceritakan, nanti kami tunjukkan bagian mana yang bisa jalan sendiri. Gratis, tanpa kewajiban.</p>
                   <div className='mt-9 flex flex-wrap justify-center gap-3'>
-                    <a href='#brief' className='inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-slate-950 transition hover:bg-teal-50'>
+                    <a href='#brief' className='inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-slate-950 transition hover:bg-emerald-50'>
                       Isi brief <ArrowRight className='size-4' />
                     </a>
                     <TombolWA pesan={PESAN_UMUM} varian='garis'>

@@ -18,7 +18,7 @@ export function MockCaku() {
         <br />
         Kategori: Belanja harian
         <br />
-        <span className='text-teal-300'>Sisa anggaran: Rp1,2 jt</span>
+        <span className='text-emerald-300'>Sisa anggaran: Rp1,2 jt</span>
       </div>
     </div>
   )
@@ -28,7 +28,7 @@ export function MockAtaziSpace() {
   const kolom = [
     { judul: 'Lead', warna: 'bg-sky-400', isi: 3 },
     { judul: 'Survey', warna: 'bg-amber-400', isi: 2 },
-    { judul: 'Dikerjakan', warna: 'bg-teal-400', isi: 3 },
+    { judul: 'Dikerjakan', warna: 'bg-emerald-400', isi: 3 },
   ]
   return (
     <div className='grid h-full grid-cols-3 gap-2 p-4'>
@@ -57,7 +57,7 @@ export function MockPromptCraft() {
         <span className='text-amber-300'>🔥 5 hari</span>
       </div>
       <div className='h-2 overflow-hidden rounded-full bg-white/10'>
-        <div className='h-full w-[62%] rounded-full bg-gradient-to-r from-teal-400 to-violet-400' />
+        <div className='h-full w-[62%] rounded-full bg-gradient-to-r from-emerald-400 to-amber-200' />
       </div>
       <div className='grid grid-cols-3 gap-2 text-center text-[10px] text-slate-300'>
         <div className='rounded-lg bg-white/5 p-2'>
@@ -80,11 +80,11 @@ export function MockTanamanies() {
     <div className='flex h-full flex-col justify-center gap-3 p-4'>
       <div className='flex items-center justify-between text-[11px] text-slate-300'>
         <span>Penjualan 3 outlet · Apr–Sep</span>
-        <span className='rounded bg-teal-400/15 px-1.5 py-0.5 text-teal-300'>42/42 tes ✓</span>
+        <span className='rounded bg-emerald-400/15 px-1.5 py-0.5 text-emerald-300'>42/42 tes ✓</span>
       </div>
       <div className='flex h-20 items-end gap-1.5'>
         {batang.map((t, i) => (
-          <div key={i} className='flex-1 rounded-t bg-gradient-to-t from-teal-500/40 to-cyan-300/90' style={{ height: `${t}%` }} />
+          <div key={i} className='flex-1 rounded-t bg-gradient-to-t from-emerald-500/40 to-green-200/90' style={{ height: `${t}%` }} />
         ))}
       </div>
       <div className='grid grid-cols-3 gap-2 text-center text-[10px] text-slate-300'>

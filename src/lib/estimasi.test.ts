@@ -76,3 +76,19 @@ describe('solusi & biaya bulanan', () => {
     expect(h.bulananMax).toBe(150_000 + 350_000 + 500_000)
   })
 })
+
+describe('langganan', () => {
+  it('booking 2–3,5 jt → setup 40% + cicilan 60% (+10%) /12 + perawatan Basic', async () => {
+    const { hitungLangganan } = await import('./estimasi')
+    const l = hitungLangganan(2_000_000, 3_500_000, null)
+    expect(l).toMatchObject({ setupMin: 800_000, setupMax: 1_400_000, bulan: 12, paket: 'Basic' })
+    // 2 jt × 0,6 × 1,1 / 12 = 110 rb + 300 rb = 410 rb ; 3,5 jt → 192,5 rb + 300 rb = 492,5 rb → 490 rb
+    expect(l.bulananMin).toBe(410_000)
+    expect(l.bulananMax).toBe(490_000)
+    expect(l.totalMin).toBe(800_000 + 410_000 * 12)
+  })
+  it('paket perawatan yang dipilih menggantikan Basic', async () => {
+    const { hitungLangganan } = await import('./estimasi')
+    expect(hitungLangganan(2_000_000, 2_000_000, 'Pro')).toMatchObject({ paket: 'Pro', bulananMin: 1_110_000 })
+  })
+})

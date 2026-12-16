@@ -2,7 +2,13 @@
 
 @theme {
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-  --color-dasar: #05070d;
+  --color-dasar: #050b08;
+  /* Slate dibuat sedikit kehijauan supaya menyatu dengan latar */
+  --color-slate-300: #cfd8d3;
+  --color-slate-400: #9aa8a0;
+  --color-slate-500: #6f7d75;
+  --color-slate-600: #4d5a53;
+  --color-slate-950: #04100b;
 }
 
 html {
@@ -18,9 +24,9 @@ html {
   backdrop-filter: blur(14px);
 }
 
-/* Teks bergradasi toska → sian → ungu */
+/* Teks bergradasi emerald → mint → champagne */
 @utility teks-gradasi {
-  background: linear-gradient(90deg, #5eead4 0%, #22d3ee 45%, #a78bfa 100%);
+  background: linear-gradient(90deg, #6ee7b7 0%, #bbf7d0 55%, #e8d9ae 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -40,7 +46,7 @@ html {
   border: 1px solid transparent;
   background:
     linear-gradient(var(--color-dasar), var(--color-dasar)) padding-box,
-    linear-gradient(135deg, #2dd4bf, #22d3ee 50%, #a78bfa) border-box;
+    linear-gradient(135deg, #34d399, #a7f3d0 55%, #d9c48f) border-box;
 }
 
 /* Muncul saat discroll */

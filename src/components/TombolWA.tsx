@@ -10,9 +10,9 @@ interface Props {
 
 const GAYA = {
   utama:
-    'bg-gradient-to-r from-teal-400 to-cyan-400 text-slate-950 shadow-lg shadow-teal-500/25 hover:shadow-teal-400/40 hover:brightness-110',
-  garis: 'border border-white/15 bg-white/5 text-white hover:border-teal-300/60 hover:bg-white/10',
-  terang: 'bg-white text-slate-950 hover:bg-teal-50',
+    'bg-gradient-to-r from-emerald-400 to-green-300 text-slate-950 shadow-lg shadow-emerald-500/25 hover:shadow-emerald-400/40 hover:brightness-110',
+  garis: 'border border-white/15 bg-white/5 text-white hover:border-emerald-300/60 hover:bg-white/10',
+  terang: 'bg-white text-slate-950 hover:bg-emerald-50',
 }
 
 export function TombolWA({ pesan, children, varian = 'utama', className = '' }: Props) {

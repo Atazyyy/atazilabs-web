@@ -47,7 +47,7 @@ export function Solusi() {
                 <ul className='mt-4 space-y-1.5 text-sm text-slate-300'>
                   {s.isi.map((x) => (
                     <li key={x} className='flex gap-2'>
-                      <Check className='mt-0.5 size-4 shrink-0 text-teal-300' /> {x}
+                      <Check className='mt-0.5 size-4 shrink-0 text-emerald-300' /> {x}
                     </li>
                   ))}
                 </ul>
@@ -55,7 +55,7 @@ export function Solusi() {
 
                 <div className='mt-auto pt-6'>
                   <div className='flex items-baseline justify-between gap-2'>
-                    <p className='font-semibold text-teal-300'>
+                    <p className='font-semibold text-emerald-300'>
                       {rupiahSingkat(s.min)} – {rupiahSingkat(s.max)}
                     </p>
                     <p className='flex items-center gap-1 text-xs text-slate-500'>
@@ -80,7 +80,7 @@ export function Solusi() {
                         if (!dipilih) toggleSolusi(s.id)
                         gulirKe('kalkulator')
                       }}
-                      className='ml-auto inline-flex items-center gap-1 font-semibold text-teal-300 hover:text-teal-200'
+                      className='ml-auto inline-flex items-center gap-1 font-semibold text-emerald-300 hover:text-emerald-200'
                     >
                       {dipilih ? <Check className='size-4' /> : <Plus className='size-4' />} {dipilih ? 'Dipilih' : 'Hitung'}
                     </button>
@@ -117,7 +117,7 @@ export function SegeraHadir({ onDaftar }: { onDaftar: (nama: string) => void }) 
           <button
             type='button'
             onClick={() => onDaftar(s.nama)}
-            className='rounded-full bg-teal-400/10 px-2.5 py-0.5 text-xs text-teal-300 transition hover:bg-teal-400/20'
+            className='rounded-full bg-emerald-400/10 px-2.5 py-0.5 text-xs text-emerald-300 transition hover:bg-emerald-400/20'
           >
             kabari saya
           </button>

@@ -13,6 +13,43 @@ export interface Pilihan {
   kilat: boolean
   /** nama paket perawatan bulanan, opsional */
   perawatan?: string | null
+  /** cara bayar: sekali bayar (default) atau langganan 12 bulan */
+  bayar?: 'sekali' | 'langganan'
+}
+
+/** Aturan langganan: setup di depan, sisa dicicil + biaya pembiayaan, perawatan minimal Basic sudah termasuk. */
+export const LANGGANAN = { porsiSetup: 0.4, biayaCicil: 0.1, bulan: 12, paketMinimal: 'Basic', pembulatanBulanan: 10000 }
+
+export interface HasilLangganan {
+  setupMin: number
+  setupMax: number
+  bulananMin: number
+  bulananMax: number
+  bulan: number
+  paket: string
+  totalMin: number
+  totalMax: number
+}
+
+/** Ubah estimasi sekali bayar menjadi skema langganan. */
+export function hitungLangganan(min: number, max: number, perawatan: string | null | undefined, sumber = data): HasilLangganan {
+  const L = LANGGANAN
+  const paket = sumber.perawatan.find((x) => x.nama === perawatan) ?? sumber.perawatan.find((x) => x.nama === L.paketMinimal)!
+  const cicil = (n: number) => (n * (1 - L.porsiSetup) * (1 + L.biayaCicil)) / L.bulan
+  const setupMin = bulatkan(min * L.porsiSetup)
+  const setupMax = bulatkan(max * L.porsiSetup)
+  const bulananMin = bulatkan(cicil(min) + paket.harga, L.pembulatanBulanan)
+  const bulananMax = bulatkan(cicil(max) + paket.harga, L.pembulatanBulanan)
+  return {
+    setupMin,
+    setupMax,
+    bulananMin,
+    bulananMax,
+    bulan: L.bulan,
+    paket: paket.nama,
+    totalMin: setupMin + bulananMin * L.bulan,
+    totalMax: setupMax + bulananMax * L.bulan,
+  }
 }
 
 export interface BarisBulanan {

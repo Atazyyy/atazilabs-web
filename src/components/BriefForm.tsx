@@ -14,7 +14,7 @@ const ANGGARAN = ['< Rp1,5 jt', 'Rp1,5 – 3 jt', 'Rp3 – 5 jt', 'Rp5 – 10 jt
 const TENGGAT = ['Secepatnya (< 1 minggu)', '2–3 minggu', '1 bulan', 'Fleksibel']
 
 const masukan =
-  'w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-white placeholder:text-slate-600 outline-none transition focus:border-teal-300/60 focus:bg-white/[0.05] focus:ring-2 focus:ring-teal-300/20'
+  'w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-white placeholder:text-slate-600 outline-none transition focus:border-emerald-300/60 focus:bg-white/[0.05] focus:ring-2 focus:ring-emerald-300/20'
 
 function bacaDraf(): Brief {
   try {
@@ -85,7 +85,7 @@ export function BriefForm() {
   if (status === 'selesai') {
     return (
       <div className='kaca rounded-3xl p-8 text-center sm:p-12'>
-        <span className='mx-auto grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-teal-400 to-cyan-500 text-slate-950'>
+        <span className='mx-auto grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-emerald-400 to-green-400 text-slate-950'>
           <Check className='size-7' strokeWidth={3} />
         </span>
         <h3 className='mt-6 text-2xl font-bold text-white'>Brief diterima, terima kasih {b.nama.split(' ')[0]}!</h3>
@@ -110,7 +110,7 @@ export function BriefForm() {
       <ol className='mb-10 grid grid-cols-4 gap-2' aria-label='Langkah brief'>
         {LANGKAH.map((l, i) => (
           <li key={l}>
-            <div className={`h-1 rounded-full transition ${i <= langkah ? 'bg-gradient-to-r from-teal-400 to-cyan-400' : 'bg-white/10'}`} />
+            <div className={`h-1 rounded-full transition ${i <= langkah ? 'bg-gradient-to-r from-emerald-400 to-green-300' : 'bg-white/10'}`} />
             <p className={`mt-2 text-xs ${i === langkah ? 'font-semibold text-white' : 'text-slate-500'}`}>
               <span className='hidden sm:inline'>{i + 1}. </span>
               {l}
@@ -161,7 +161,7 @@ export function BriefForm() {
                       type='button'
                       aria-pressed={aktif}
                       onClick={() => toggle('solusi', n)}
-                      className={`rounded-full border px-3.5 py-2 text-sm transition ${aktif ? 'border-teal-300 bg-teal-300/10 text-white' : 'border-white/10 text-slate-400 hover:border-white/25'}`}
+                      className={`rounded-full border px-3.5 py-2 text-sm transition ${aktif ? 'border-emerald-300 bg-emerald-300/10 text-white' : 'border-white/10 text-slate-400 hover:border-white/25'}`}
                     >
                       {n}
                     </button>
@@ -195,9 +195,9 @@ export function BriefForm() {
                       type='button'
                       aria-pressed={aktif}
                       onClick={() => toggle('bahan', n)}
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm transition ${aktif ? 'border-teal-300 bg-teal-300/10 text-white' : 'border-white/10 text-slate-400 hover:border-white/25'}`}
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm transition ${aktif ? 'border-emerald-300 bg-emerald-300/10 text-white' : 'border-white/10 text-slate-400 hover:border-white/25'}`}
                     >
-                      {aktif && <Check className='size-3.5 text-teal-300' />} {n}
+                      {aktif && <Check className='size-3.5 text-emerald-300' />} {n}
                     </button>
                   )
                 })}
@@ -237,7 +237,7 @@ export function BriefForm() {
           <button
             type='submit'
             disabled={status === 'kirim'}
-            className='inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-teal-400 to-cyan-400 px-6 py-3 font-semibold text-slate-950 shadow-lg shadow-teal-500/25 transition hover:brightness-110 disabled:opacity-60'
+            className='inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-400 to-green-300 px-6 py-3 font-semibold text-slate-950 shadow-lg shadow-emerald-500/25 transition hover:brightness-110 disabled:opacity-60'
           >
             {langkah < 3 ? (
               <>
@@ -279,7 +279,7 @@ function Pilihan({ opsi, nilai, onPilih }: { opsi: string[]; nilai: string; onPi
           role='radio'
           aria-checked={nilai === o}
           onClick={() => onPilih(o)}
-          className={`rounded-full border px-3.5 py-2 text-sm transition ${nilai === o ? 'border-teal-300 bg-teal-300/10 text-white' : 'border-white/10 text-slate-400 hover:border-white/25'}`}
+          className={`rounded-full border px-3.5 py-2 text-sm transition ${nilai === o ? 'border-emerald-300 bg-emerald-300/10 text-white' : 'border-white/10 text-slate-400 hover:border-white/25'}`}
         >
           {o}
         </button>

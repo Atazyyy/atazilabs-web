@@ -31,15 +31,15 @@ export function ChatDemo() {
 
   return (
     <div className='relative mx-auto w-full max-w-sm'>
-      <div className='absolute -inset-8 rounded-[3rem] bg-gradient-to-br from-teal-500/30 via-cyan-500/20 to-violet-500/30 blur-3xl anim-denyut' aria-hidden />
+      <div className='absolute -inset-8 rounded-[3rem] bg-gradient-to-br from-emerald-500/30 via-green-400/20 to-emerald-800/30 blur-3xl anim-denyut' aria-hidden />
       <div className='anim-melayang relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#0b141a] shadow-2xl shadow-black/60'>
         <div className='flex items-center gap-3 border-b border-white/5 bg-[#1f2c34] px-4 py-3'>
-          <span className='grid size-9 place-items-center rounded-full bg-gradient-to-br from-teal-400 to-cyan-500 text-slate-950'>
+          <span className='grid size-9 place-items-center rounded-full bg-gradient-to-br from-emerald-400 to-green-400 text-slate-950'>
             <Bot className='size-5' />
           </span>
           <div className='leading-tight'>
             <p className='text-sm font-semibold text-white'>Toko Frozen (contoh)</p>
-            <p className='text-xs text-teal-300'>{mengetik ? 'bot sedang mengetik…' : 'online · dibalas otomatis'}</p>
+            <p className='text-xs text-emerald-300'>{mengetik ? 'bot sedang mengetik…' : 'online · dibalas otomatis'}</p>
           </div>
         </div>
 
