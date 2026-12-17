@@ -79,15 +79,14 @@ export const supabaseAktif = () => Boolean(SUPABASE.url && SUPABASE.anonKey)
 
 /** Simpan ke tabel `brief` lewat REST Supabase (tanpa pustaka tambahan). */
 export async function kirimBrief(b: Brief): Promise<void> {
-  const res = await fetch(`${SUPABASE.url}/rest/v1/brief`, {
-    method: 'POST',
-    headers: {
-      apikey: SUPABASE.anonKey,
-      Authorization: `Bearer ${SUPABASE.anonKey}`,
-      'Content-Type': 'application/json',
-      Prefer: 'return=minimal',
-    },
-    body: JSON.stringify(b),
-  })
+  const headers: Record<string, string> = {
+    apikey: SUPABASE.anonKey,
+    'Content-Type': 'application/json',
+    Prefer: 'return=minimal',
+  }
+  // Kunci lama (anon) berbentuk JWT "eyJ…" dan juga dikirim sebagai Bearer.
+  // Kunci baru (sb_publishable_…) bukan JWT, cukup lewat header apikey.
+  if (SUPABASE.anonKey.startsWith('eyJ')) headers.Authorization = `Bearer ${SUPABASE.anonKey}`
+  const res = await fetch(`${SUPABASE.url.replace(/\/$/, '')}/rest/v1/brief`, { method: 'POST', headers, body: JSON.stringify(b) })
   if (!res.ok) throw new Error(`Gagal mengirim (${res.status})`)
 }
