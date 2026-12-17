@@ -32,7 +32,7 @@ h1{margin-top:14px;font-size:66px;line-height:1.06;font-weight:800;letter-spacin
 <div class="merek"><svg width="52" height="52" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#C6F432"/><path d="M12 7h8M13.5 7v7.5L8.5 23a2.2 2.2 0 0 0 1.9 3.3h11.2a2.2 2.2 0 0 0 1.9-3.3l-5-8.5V7" fill="none" stroke="#0B1406" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.6 20h10.8" stroke="#0B1406" stroke-width="2.2" stroke-linecap="round"/></svg>AtaziLabs</div>
 <div class="label">${esc(label)}</div><h1>${esc(judul)}</h1>
 <div class="chips">${chips.map((c, i) => `<span class="chip ${i === 0 ? 'lime' : ''}">${esc(c)}</span>`).join('')}</div></div>
-<div class="url">atazilabs.com</div></body></html>`
+<div class="url">labs.atazi.xyz</div></body></html>`
 
 const daftar = [
   ['beranda', halaman('Kerjaan berulang? Biar sistem yang kerjakan.', 'Studio otomasi & software · Bandung', ['31 demo bisa dicoba', 'Hitung estimasi', 'Garansi 14 hari'])],

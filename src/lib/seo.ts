@@ -5,7 +5,7 @@ import { rupiahSingkat } from './estimasi'
 import { faqSolusi, namaKategori } from './solusi'
 
 /** Alamat website. Ganti kalau domain berbeda (mis. sebelum domain dibeli: https://atazilabs.vercel.app). */
-export const SITUS = 'https://atazilabs.com'
+export const SITUS = 'https://labs.atazi.xyz'
 
 export interface Meta {
   title: string

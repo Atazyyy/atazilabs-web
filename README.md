@@ -26,8 +26,16 @@ npm run build
 
 - Beranda + **17 halaman solusi** (`/solusi/<id>/`), isi dari `src/data/layanan.json` (`kata` = kata kunci/H1, `intro` = paragraf pembuka).
 - `npm run build` mencetak semua halaman jadi HTML statis (prerender) lengkap dengan judul, deskripsi, canonical, Open Graph, dan JSON-LD (ProfessionalService, Service, FAQPage, Breadcrumb), plus `sitemap.xml` & `robots.txt`.
-- Alamat situs untuk canonical/sitemap ada di `SITUS` (`src/lib/seo.ts`). **Ganti kalau domain belum `atazilabs.com`.**
+- Alamat situs untuk canonical/sitemap ada di `SITUS` (`src/lib/seo.ts`), sekarang `https://labs.atazi.xyz`. Kalau pindah domain, ganti di sini dan di `scripts/og.mjs`, lalu `npm run og`.
 - Gambar pratinjau WhatsApp/sosmed: `npm run og` (butuh Google Chrome) → `public/og/*.png`. Jalankan ulang kalau judul/harga berubah.
+
+## Deploy ke Cloudflare Pages (labs.atazi.xyz)
+
+1. Cloudflare → **Workers & Pages → Create → Pages → Connect to Git** → pilih repo `atazilabs-web`.
+2. Build: framework *None*, perintah `npm run build`, output `dist`. Node mengikuti `.node-version` (22).
+3. **Environment variables** (Production): `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY`.
+4. Setelah deploy pertama: **Custom domains → labs.atazi.xyz**.
+5. `/solusi/x` otomatis dialihkan ke `/solusi/x/`. Alamat yang tidak ada memakai `public/404.html`. Header keamanan & cache di `public/_headers`.
 
 ## Brief online
 
