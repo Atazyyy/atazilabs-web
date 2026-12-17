@@ -31,11 +31,16 @@ npm run build
 
 ## Deploy ke Cloudflare Pages (labs.atazi.xyz)
 
-1. Cloudflare → **Workers & Pages → Create → Pages → Connect to Git** → pilih repo `atazilabs-web`.
-2. Build: framework *None*, perintah `npm run build`, output `dist`. Node mengikuti `.node-version` (22).
-3. **Environment variables** (Production): `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY`.
-4. Setelah deploy pertama: **Custom domains → labs.atazi.xyz**.
-5. `/solusi/x` otomatis dialihkan ke `/solusi/x/`. Alamat yang tidak ada memakai `public/404.html`. Header keamanan & cache di `public/_headers`.
+Proyek Pages `atazilabs-web` (Direct Upload, akun Cloudflare Agni). Build jalan di laptop memakai `.env.local`, jadi tidak perlu isi environment variables di Cloudflare.
+
+```bash
+npx wrangler@4 login   # sekali saja per laptop
+npm run deploy         # build + unggah ke produksi
+```
+
+- Alamat cadangan: `https://atazilabs-web.pages.dev`. Domain `labs.atazi.xyz` = CNAME ke alamat itu (DNS atazi.xyz di Rumahweb).
+- Jangan jalankan `wrangler pages project create` / `wrangler deploy`: Wrangler 4 akan mengubah vite.config & package.json untuk Workers. Proyek sudah ada, cukup `npm run deploy`.
+- `/solusi/x` otomatis dialihkan ke `/solusi/x/`. Alamat yang tidak ada memakai `public/404.html`. Header keamanan & cache di `public/_headers`.
 
 ## Brief online
 
