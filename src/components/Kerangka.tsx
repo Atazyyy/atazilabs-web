@@ -25,11 +25,8 @@ export function Judul({ label, judul, sub, tengah }: { label: string; judul: Rea
 
 function Logo() {
   return (
-    <a href='/' className='font-display flex items-center gap-2.5 text-lg font-bold tracking-tight text-white' aria-label='AtaziLabs, ke beranda'>
-      <img src='/favicon.svg' alt='' width={32} height={32} className='size-8' />
-      <span>
-        Atazi<span className='text-lime-300'>Labs</span>
-      </span>
+    <a href='/' className='flex items-center' aria-label='atazi Labs, ke beranda'>
+      <img src='/logo-atazi-labs.svg' alt='atazi Labs' width={163} height={32} className='h-8 w-auto' />
     </a>
   )
 }
