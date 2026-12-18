@@ -29,7 +29,7 @@ h1{margin-top:14px;font-family:'Sora',sans-serif;font-size:62px;line-height:1.08
 .chip.lime{background:#c6f432;color:#0b1406;border-color:#c6f432}
 .url{position:absolute;right:72px;bottom:72px;font-size:22px;color:#9aa8a0;font-weight:500}</style></head><body>
 <div class="glow"></div><div class="grid"></div><div class="isi">
-<div class="merek"><svg width="52" height="52" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#C6F432"/><g transform="translate(6.2 5.4) scale(.098)" fill="#0B1406"><path d="M127 4h39a3 3 0 0 1 2.2 5L50 120.5a5 5 0 0 1-3.6 1.5H7a3 3 0 0 1-2.2-5L123.4 5.5A5 5 0 0 1 127 4z"/><path d="M89 88h106a2.5 2.5 0 0 1 1.5 4.5L27 210c-3 2-6.5-1.2-4.6-4.3L84.6 90.6A5 5 0 0 1 89 88z"/></g></svg><span>Atazi<i>Labs</i></span></div>
+<div class="merek"><svg width="52" height="52" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#C6F432"/><g transform="translate(5.6 5) scale(.098)" fill="#0B1406"><path d="M109.7 7.5L170.8 7.5Q174.0 7.5 171.9 10.0L77.8 122.0Q75.7 124.5 72.5 124.5L11.4 124.5Q8.2 124.5 10.3 122.0L104.4 10.0Q106.5 7.5 109.7 7.5Z"/><path d="M129.2 93.0L200.8 93.0Q204.0 93.0 201.4 94.8L25.3 214.2Q22.7 216.0 24.7 213.5L123.9 95.5Q126.0 93.0 129.2 93.0Z"/></g></svg><span>Atazi<i>Labs</i></span></div>
 <div class="label">${esc(label)}</div><h1>${esc(judul)}</h1>
 <div class="chips">${chips.map((c, i) => `<span class="chip ${i === 0 ? 'lime' : ''}">${esc(c)}</span>`).join('')}</div></div>
 <div class="url">labs.atazi.xyz</div></body></html>`
