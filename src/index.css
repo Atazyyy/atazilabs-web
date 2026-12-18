@@ -2,6 +2,8 @@
 
 @theme {
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  /* Judul & logo tulisan: Sora, geometris, selaras dengan kilat 45° */
+  --font-display: 'Sora', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   --color-dasar: #070a06;
   /* Lime elektrik: #C6F432 jadi lime-300 */
   --color-lime-100: #f0fdca;
@@ -17,6 +19,13 @@
   --color-slate-500: #6f7d75;
   --color-slate-600: #4d5a53;
   --color-slate-950: #04100b;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
 }
 
 html {
