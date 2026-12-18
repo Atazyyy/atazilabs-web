@@ -36,6 +36,7 @@ h1{margin-top:14px;font-family:'Sora',sans-serif;font-size:62px;line-height:1.08
 
 const daftar = [
   ['beranda', halaman('Kerjaan berulang? Biar sistem yang kerjakan.', 'Studio otomasi & software · Bandung', ['31 demo bisa dicoba', 'Hitung estimasi', 'Garansi 14 hari'])],
+  ['cara-kerja', halaman('Dari obrolan pertama sampai sistemmu jalan, 7 langkah tertulis.', 'Cara kerja', ['Konsultasi gratis', 'Tanpa tagihan kejutan', 'Garansi 14 hari'])],
   ...data.solusi.map((s) => [
     s.id,
     halaman(s.kata, data.kategori.find((k) => k.id === s.kategori)?.nama ?? 'Solusi', [`Mulai Rp${rb(s.min)}`, `${s.hariMin}–${s.hariMax} hari kerja`, 'Bandung & online']),

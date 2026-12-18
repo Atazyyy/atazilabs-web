@@ -2,6 +2,7 @@
 // Dipakai skrip prerender saat build untuk mengisi <head> tiap halaman statis.
 import data from '../data/layanan.json'
 import { rupiahSingkat } from './estimasi'
+import { FAQ_CARA_KERJA, LANGKAH_LENGKAP } from './cara-kerja'
 import { faqSolusi, namaKategori } from './solusi'
 
 /** Alamat website. Ganti kalau domain berbeda (mis. sebelum domain dibeli: https://atazilabs.vercel.app). */
@@ -31,12 +32,54 @@ const PENYEDIA = {
 }
 
 export function semuaRute(): string[] {
-  return ['/', ...data.solusi.map((s) => `/solusi/${s.id}/`)]
+  return ['/', '/cara-kerja/', ...data.solusi.map((s) => `/solusi/${s.id}/`)]
 }
 
 const potong = (t: string, n = 158) => (t.length <= n ? t : `${t.slice(0, n - 1).replace(/\s+\S*$/, '')}…`)
 
+function metaCaraKerja(): Meta {
+  const url = `${SITUS}/cara-kerja/`
+  return {
+    path: '/cara-kerja/',
+    title: 'Cara Kerja AtaziLabs: 7 Langkah dari Konsultasi sampai Perawatan',
+    description: potong(
+      'Alur pesan sistem di AtaziLabs Bandung: konsultasi gratis, lingkup tertulis, DP 50%, versi uji, uji sendiri, serah terima, garansi 14 hari, dan perawatan bulanan.',
+    ),
+    og: `${SITUS}/og/cara-kerja.png`,
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'HowTo',
+        name: 'Cara memesan sistem otomasi atau web app di AtaziLabs',
+        description: 'Tujuh langkah dari konsultasi pertama sampai sistem berjalan dan dirawat.',
+        url,
+        step: LANGKAH_LENGKAP.map((l, i) => ({
+          '@type': 'HowToStep',
+          position: i + 1,
+          name: l.judul,
+          text: `${l.ringkas} ${l.kami.join('. ')}.`,
+          url: `${url}#langkah-${i + 1}`,
+        })),
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: FAQ_CARA_KERJA.map((f) => ({ '@type': 'Question', name: f.t, acceptedAnswer: { '@type': 'Answer', text: f.j } })),
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${SITUS}/` },
+          { '@type': 'ListItem', position: 2, name: 'Cara kerja', item: url },
+        ],
+      },
+    ],
+  }
+}
+
 export function metaUntuk(path: string): Meta {
+  if (/^\/cara-kerja\/?$/.test(path)) return metaCaraKerja()
   const m = path.match(/^\/solusi\/([^/]+)\/?$/)
   const s = m ? data.solusi.find((x) => x.id === m[1]) : undefined
   if (!s) {

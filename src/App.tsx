@@ -261,6 +261,11 @@ export default function App() {
                 </Muncul>
               ))}
             </ol>
+            <div className='mt-8 text-center'>
+              <a href='/cara-kerja/' className='inline-flex items-center gap-1 text-sm font-semibold text-lime-300 hover:text-lime-200'>
+                Lihat 7 langkah lengkap, garansi & perawatan <ArrowRight className='size-4' />
+              </a>
+            </div>
           </section>
 
           {/* Brief */}

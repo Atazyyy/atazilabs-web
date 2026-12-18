@@ -134,6 +134,9 @@ export function HalamanSolusi({ id }: { id: string }) {
               </Muncul>
             ))}
           </ol>
+          <a href='/cara-kerja/' className='mt-8 inline-flex items-center gap-1 text-sm font-semibold text-lime-300 hover:text-lime-200'>
+            Lihat 7 langkah lengkap, garansi & perawatan <ArrowRight className='size-4' />
+          </a>
         </section>
 
         {/* Kalkulator */}

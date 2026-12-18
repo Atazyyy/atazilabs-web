@@ -5,11 +5,12 @@ import { Muncul } from './Muncul'
 
 const TAHUN = new Date().getFullYear()
 
+/** id bagian di beranda, atau alamat halaman (diawali "/"). */
 const NAV = [
   ['solusi', 'Solusi'],
+  ['/cara-kerja/', 'Cara kerja'],
   ['kalkulator', 'Harga'],
   ['karya', 'Karya'],
-  ['brief', 'Brief'],
   ['faq', 'FAQ'],
 ] as const
 
@@ -36,7 +37,7 @@ function Logo() {
  * `beranda` = true → tautan menu menuju bagian di halaman yang sama (#id); selain itu ke "/#id".
  */
 export function Kerangka({ beranda = false, children }: { beranda?: boolean; children: ReactNode }) {
-  const ke = (id: string) => (beranda ? `#${id}` : `/#${id}`)
+  const ke = (id: string) => (id.startsWith('/') ? id : beranda ? `#${id}` : `/#${id}`)
   return (
     <div className='relative min-h-screen overflow-x-clip bg-dasar text-slate-300'>
       <div className='pointer-events-none absolute inset-x-0 top-0 h-[900px]' aria-hidden>
@@ -68,6 +69,9 @@ export function Kerangka({ beranda = false, children }: { beranda?: boolean; chi
           <div>
             <Logo />
             <p className='mt-3 max-w-xs'>Studio otomasi & software untuk UMKM. Berbasis di Bandung, melayani seluruh Indonesia.</p>
+            <a href='/cara-kerja/' className='mt-3 inline-block font-medium text-slate-300 transition hover:text-white'>
+              Cara kerja, garansi & perawatan →
+            </a>
             <p className='mt-4'>© {TAHUN} AtaziLabs · Agni Miftah Fauzi</p>
           </div>
           <nav aria-label='Semua solusi'>
