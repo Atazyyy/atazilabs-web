@@ -72,6 +72,9 @@ export function Kerangka({ beranda = false, children }: { beranda?: boolean; chi
             <a href='/cara-kerja/' className='mt-3 inline-block font-medium text-slate-300 transition hover:text-white'>
               Cara kerja, garansi & perawatan →
             </a>
+            <a href='/cara-kerja/#domain-hosting' className='mt-2 block font-medium text-slate-300 transition hover:text-white'>
+              Domain & hosting
+            </a>
             <p className='mt-4'>© {TAHUN} AtaziLabs · Agni Miftah Fauzi</p>
           </div>
           <nav aria-label='Semua solusi'>

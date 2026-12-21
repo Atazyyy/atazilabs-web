@@ -94,7 +94,7 @@ const FAQ = [
   { t: 'Ada biaya bulanan?', j: 'Kadang ada, misalnya biaya pesan WhatsApp resmi atau langganan tools. Rinciannya terlihat di kalkulator dan dibayar langsung ke penyedianya. Paket perawatan dari kami opsional.' },
   {
     t: 'Domain dan hosting siapa yang urus?',
-    j: 'Bisa kamu bayar sendiri langsung ke penyedianya, atau kami yang urus. Kalau lewat kami, perpanjangan domain .com atau .id beserta hosting website Rp450 ribu per tahun mulai tahun kedua. Domainnya tetap terdaftar atas nama kamu dan bisa dipindahkan kapan saja.',
+    j: 'Bisa kamu bayar sendiri langsung ke penyedianya, atau kami yang urus. Kalau lewat kami, perpanjangan domain .com atau .id beserta hosting website Rp450 ribu per tahun mulai tahun kedua. Domainnya tetap terdaftar atas nama kamu dan bisa dipindahkan kapan saja. Paket lengkapnya ada di halaman Cara kerja.',
   },
   { t: 'Bisa dicicil atau langganan?', j: 'Bisa. Pilih "Langganan 12 bln" di kalkulator: bayar setup 40% di awal, sisanya dicicil per bulan dan sudah termasuk perawatan. Setelah 12 bulan sistem sepenuhnya milikmu.' },
   { t: 'Data usaha saya aman?', j: 'Akun-akun (Notion, Google, Meta) dibuat atas nama kamu, kami cukup diundang. Kami tidak meminta kata sandi, dan nomor WhatsApp utama hanya dihubungkan lewat jalur resmi Meta supaya tidak diblokir.' },

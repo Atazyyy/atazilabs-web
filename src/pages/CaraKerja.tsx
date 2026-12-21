@@ -18,6 +18,7 @@ import { BriefForm } from '../components/BriefForm'
 import { Judul, Kerangka } from '../components/Kerangka'
 import { Muncul } from '../components/Muncul'
 import { TombolWA } from '../components/TombolWA'
+import { HARGA_DOMAIN, PAKET_HOSTING } from '../lib/domain-hosting'
 import { FAQ_CARA_KERJA, JANJI, LANGKAH_LENGKAP, RESPONS_PERAWATAN } from '../lib/cara-kerja'
 import { rupiahSingkat } from '../lib/estimasi'
 import { PilihanProvider } from '../lib/pilihan'
@@ -177,6 +178,50 @@ export function HalamanCaraKerja() {
               ))}
             </div>
           </div>
+        </section>
+
+        {/* Domain & hosting */}
+        <section id='domain-hosting' className='mx-auto max-w-6xl scroll-mt-16 px-5 pt-20'>
+          <Judul
+            label='Domain & hosting'
+            judul='Mau urus sendiri, atau kami yang urus'
+            sub='Kamu boleh membayar langsung ke penyedianya. Kalau ingin terima beres, ini biayanya. Harga tahunan berlaku mulai tahun kedua; biaya tahun pertama tertulis di penawaran.'
+          />
+          <div className='grid gap-4 md:grid-cols-3'>
+            {PAKET_HOSTING.map((p, i) => (
+              <Muncul key={p.nama} jeda={i * 100}>
+                <div className='kaca h-full rounded-2xl p-6'>
+                  <h3 className='font-semibold text-white'>{p.nama}</h3>
+                  <p className='mt-2 text-3xl font-extrabold text-white'>
+                    {p.harga}
+                    <span className='text-base font-medium text-slate-500'>{p.satuan}</span>
+                  </p>
+                  <p className='mt-2 text-sm text-slate-400'>{p.untuk}</p>
+                  <ul className='mt-5 space-y-1.5 border-t border-white/10 pt-4 text-sm text-slate-300'>
+                    {p.isi.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                </div>
+              </Muncul>
+            ))}
+          </div>
+          <Muncul>
+            <div className='kaca mt-4 rounded-2xl p-6'>
+              <p className='font-semibold text-white'>Paket Hemat menurut domainnya, per tahun</p>
+              <dl className='mt-4 grid gap-3 text-sm sm:grid-cols-3'>
+                {HARGA_DOMAIN.map((d) => (
+                  <div key={d.akhiran} className='flex items-baseline justify-between gap-3 rounded-xl border border-white/10 px-4 py-3'>
+                    <dt className='text-slate-400'>{d.akhiran}</dt>
+                    <dd className='font-semibold text-white'>{d.harga}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className='mt-4 text-sm text-slate-400'>
+                Domain terdaftar atas nama kamu dan bisa dipindahkan kapan saja. Domain .co.id khusus badan usaha. Perubahan isi website termasuk paket perawatan, bukan paket ini.
+              </p>
+            </div>
+          </Muncul>
         </section>
 
         {/* FAQ */}
