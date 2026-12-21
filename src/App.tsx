@@ -46,7 +46,7 @@ const LANGKAH = [
   { ikon: ClipboardList, judul: 'Isi brief 5 menit', isi: 'Ceritakan usaha dan masalahnya lewat form di bawah, atau langsung chat.' },
   { ikon: Handshake, judul: 'Konsultasi & penawaran', isi: 'Ngobrol 30 menit, gratis. Kamu dapat penawaran tertulis: lingkup, harga, durasi.' },
   { ikon: Rocket, judul: 'Versi uji dalam hitungan hari', isi: 'DP 50%, lalu kamu coba langsung versi ujinya. Revisi 2 putaran sudah termasuk.' },
-  { ikon: FileCheck2, judul: 'Serah terima + SOP', isi: 'Akun atas nama kamu, panduan pemakaian, dan garansi perbaikan 14 hari.' },
+  { ikon: FileCheck2, judul: 'Serah terima + panduan', isi: 'Akun atas nama kamu, panduan pemakaian, dan garansi perbaikan 14 hari.' },
 ]
 
 const KARYA = [
@@ -88,13 +88,13 @@ const FAQ = [
   { t: 'Bisa lihat contohnya dulu?', j: 'Bisa. Setiap solusi di atas punya demo yang bisa kamu buka sekarang. Nama usahanya fiktif, tapi sistemnya sungguhan dan bisa diklik.' },
   {
     t: 'Ada jasa bot Rp200 ribuan. Bedanya apa?',
-    j: 'Yang murah biasanya bot jadi tanpa penyesuaian. Di sini kamu dapat penawaran tertulis, sistem yang disesuaikan dengan cara kerja usahamu, SOP pemakaian, garansi 14 hari, dan akun yang tetap atas nama kamu.',
+    j: 'Yang murah biasanya bot jadi tanpa penyesuaian. Di sini kamu dapat penawaran tertulis, sistem yang disesuaikan dengan cara kerja usahamu, panduan pemakaian, garansi 14 hari, dan akun yang tetap atas nama kamu.',
   },
   { t: 'Berapa lama pengerjaan?', j: 'Umumnya 2–14 hari kerja, tergantung solusinya. Perkiraannya muncul di kalkulator, dan dipastikan lagi di penawaran.' },
   { t: 'Ada biaya bulanan?', j: 'Kadang ada, misalnya biaya pesan WhatsApp resmi atau langganan tools. Rinciannya terlihat di kalkulator dan dibayar langsung ke penyedianya. Paket perawatan dari kami opsional.' },
   { t: 'Bisa dicicil atau langganan?', j: 'Bisa. Pilih "Langganan 12 bln" di kalkulator: bayar setup 40% di awal, sisanya dicicil per bulan dan sudah termasuk perawatan. Setelah 12 bulan sistem sepenuhnya milikmu.' },
   { t: 'Data usaha saya aman?', j: 'Akun-akun (Notion, Google, Meta) dibuat atas nama kamu, kami cukup diundang. Kami tidak meminta kata sandi, dan nomor WhatsApp utama hanya dihubungkan lewat jalur resmi Meta supaya tidak diblokir.' },
-  { t: 'Saya nggak paham teknis, bisa?', j: 'Bisa. Semuanya dijelaskan dengan bahasa sehari-hari, dan kamu dapat SOP serta sesi pelatihan kalau perlu.' },
+  { t: 'Saya nggak paham teknis, bisa?', j: 'Bisa. Semuanya dijelaskan dengan bahasa sehari-hari, dan kamu dapat panduan pemakaian bergambar. Sesi pelatihan juga tersedia kalau perlu.' },
   { t: 'Pembayarannya bagaimana?', j: '50% di awal, 50% saat serah terima. Pekerjaan dimulai setelah DP diterima, dan semua tagihan disertai invoice resmi.' },
 ]
 

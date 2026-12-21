@@ -68,7 +68,7 @@
       "bulanan": {
         "min": 0,
         "max": 20000,
-        "ket": "Hosting Vercel gratis; domain ±Rp150–250 rb per tahun"
+        "ket": "Hosting Cloudflare Pages gratis; domain ±Rp150–250 rb per tahun"
       }
     },
     {
@@ -662,7 +662,7 @@
     },
     {
       "kode": "A4",
-      "nama": "SOP & dokumentasi pemakaian",
+      "nama": "SOP lengkap per peran (panduan singkat sudah termasuk)",
       "min": 250000,
       "max": 250000
     },

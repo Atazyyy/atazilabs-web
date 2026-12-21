@@ -13,7 +13,7 @@ const LANGKAH = [
   { ikon: ClipboardList, judul: 'Isi brief 5 menit', isi: 'Ceritakan usaha dan cara kerjamu sekarang.' },
   { ikon: Handshake, judul: 'Konsultasi & penawaran', isi: 'Ngobrol 30 menit gratis, lalu penawaran tertulis: lingkup, harga, durasi.' },
   { ikon: Rocket, judul: 'Versi uji', isi: 'Setelah DP 50%, kamu mencoba versi ujinya. Revisi 2 putaran termasuk.' },
-  { ikon: FileCheck2, judul: 'Serah terima + SOP', isi: 'Akun atas nama kamu, panduan pemakaian, garansi perbaikan 14 hari.' },
+  { ikon: FileCheck2, judul: 'Serah terima + panduan', isi: 'Akun atas nama kamu, panduan pemakaian, garansi perbaikan 14 hari.' },
 ]
 
 export function HalamanSolusi({ id }: { id: string }) {
@@ -87,7 +87,7 @@ export function HalamanSolusi({ id }: { id: string }) {
                   </li>
                 ))}
                 <li className='flex gap-3'>
-                  <Check className='mt-1 size-5 shrink-0 text-lime-300' /> SOP pemakaian & garansi perbaikan 14 hari
+                  <Check className='mt-1 size-5 shrink-0 text-lime-300' /> Panduan pemakaian & garansi perbaikan 14 hari
                 </li>
               </ul>
               {'catatan' in s && s.catatan && <p className='mt-4 text-sm text-slate-500'>{s.catatan}</p>}
