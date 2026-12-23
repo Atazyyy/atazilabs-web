@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, Download, Loader2, MessageCircle, Send } from 'lucide-react'
 import data from '../data/layanan.json'
-import { BRIEF_KOSONG, briefKeTeks, cekLangkah, kirimBrief, supabaseAktif, type Brief } from '../lib/brief'
+import { BRIEF_KOSONG, briefKeTeks, cekLangkah, kirimBrief, pesanGagal, supabaseAktif, type Brief } from '../lib/brief'
 import { hitungEstimasi } from '../lib/estimasi'
 import { usePilihan } from '../lib/pilihan-konteks'
 import { ringkasPilihan } from '../lib/ringkas'
@@ -71,7 +71,7 @@ export function BriefForm() {
       try {
         await kirimBrief(final)
       } catch {
-        setGagal('Brief belum tersimpan di server, tapi kamu tetap bisa mengirimnya lewat WhatsApp di bawah.')
+        setGagal(pesanGagal())
       }
     }
     localStorage.removeItem(KUNCI)
@@ -224,7 +224,11 @@ export function BriefForm() {
               <textarea className={`${masukan} min-h-20`} value={b.catatan} onChange={(e) => setB({ catatan: e.target.value })} />
             </Kolom>
             <p className='text-xs text-slate-500'>
-              Dengan mengirim, kamu setuju data ini dipakai hanya untuk menyiapkan penawaran. Jangan menulis data pribadi pelanggan atau kata sandi di sini.
+              Dengan mengirim, kamu setuju data ini dipakai untuk menyiapkan penawaran, sesuai{' '}
+              <a href='/privasi/' target='_blank' className='underline decoration-slate-600 underline-offset-2 hover:text-white'>
+                kebijakan privasi
+              </a>
+              . Jangan menulis data pribadi pelanggan atau kata sandi di sini.
             </p>
           </div>
         )}

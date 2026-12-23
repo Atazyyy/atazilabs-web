@@ -32,7 +32,7 @@ const PENYEDIA = {
 }
 
 export function semuaRute(): string[] {
-  return ['/', '/cara-kerja/', ...data.solusi.map((s) => `/solusi/${s.id}/`)]
+  return ['/', '/cara-kerja/', ...data.solusi.map((s) => `/solusi/${s.id}/`), '/privasi/']
 }
 
 const potong = (t: string, n = 158) => (t.length <= n ? t : `${t.slice(0, n - 1).replace(/\s+\S*$/, '')}…`)
@@ -78,8 +78,39 @@ function metaCaraKerja(): Meta {
   }
 }
 
+function metaPrivasi(): Meta {
+  const url = `${SITUS}/privasi/`
+  return {
+    path: '/privasi/',
+    title: 'Kebijakan Privasi | AtaziLabs',
+    description: potong(
+      'Data apa yang dikumpulkan AtaziLabs lewat website dan form brief, untuk apa, di mana disimpan, berapa lama, dan cara meminta salinan atau penghapusan data.',
+    ),
+    og: `${SITUS}/og/beranda.png`,
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: 'Kebijakan Privasi AtaziLabs',
+        url,
+        inLanguage: 'id-ID',
+        publisher: { '@id': `${SITUS}/#bisnis`, '@type': 'ProfessionalService', name: 'AtaziLabs', url: `${SITUS}/` },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${SITUS}/` },
+          { '@type': 'ListItem', position: 2, name: 'Kebijakan privasi', item: url },
+        ],
+      },
+    ],
+  }
+}
+
 export function metaUntuk(path: string): Meta {
   if (/^\/cara-kerja\/?$/.test(path)) return metaCaraKerja()
+  if (/^\/privasi\/?$/.test(path)) return metaPrivasi()
   const m = path.match(/^\/solusi\/([^/]+)\/?$/)
   const s = m ? data.solusi.find((x) => x.id === m[1]) : undefined
   if (!s) {

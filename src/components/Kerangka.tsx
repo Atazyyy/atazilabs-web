@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import data from '../data/layanan.json'
-import { KONTAK } from '../config'
+import { KONTAK, linkWhatsApp, PESAN_UMUM } from '../config'
 import { Muncul } from './Muncul'
 
 const TAHUN = new Date().getFullYear()
@@ -35,9 +35,11 @@ function Logo() {
 /**
  * Latar, header, dan footer yang dipakai semua halaman.
  * `beranda` = true → tautan menu menuju bagian di halaman yang sama (#id); selain itu ke "/#id".
+ * `adaBrief` = false → halaman tidak punya form brief, jadi tombol "Isi brief" menuju brief di beranda.
  */
-export function Kerangka({ beranda = false, children }: { beranda?: boolean; children: ReactNode }) {
+export function Kerangka({ beranda = false, adaBrief = true, children }: { beranda?: boolean; adaBrief?: boolean; children: ReactNode }) {
   const ke = (id: string) => (id.startsWith('/') ? id : beranda ? `#${id}` : `/#${id}`)
+  const wa = linkWhatsApp(PESAN_UMUM)
   return (
     <div className='relative min-h-screen overflow-x-clip bg-dasar text-slate-300'>
       <div className='pointer-events-none absolute inset-x-0 top-0 h-[900px]' aria-hidden>
@@ -56,7 +58,7 @@ export function Kerangka({ beranda = false, children }: { beranda?: boolean; chi
               </a>
             ))}
           </div>
-          <a href='#brief' className='rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-lime-100'>
+          <a href={adaBrief ? '#brief' : '/#brief'} className='rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-lime-100'>
             Isi brief
           </a>
         </nav>
@@ -76,6 +78,9 @@ export function Kerangka({ beranda = false, children }: { beranda?: boolean; chi
               Domain & hosting
             </a>
             <p className='mt-4'>© {TAHUN} AtaziLabs · Agni Miftah Fauzi</p>
+            <a href='/privasi/' className='mt-1 inline-block transition hover:text-white'>
+              Kebijakan privasi
+            </a>
           </div>
           <nav aria-label='Semua solusi'>
             <p className='mb-3 font-semibold text-slate-300'>Solusi</p>
@@ -92,11 +97,12 @@ export function Kerangka({ beranda = false, children }: { beranda?: boolean; chi
           <div>
             <p className='mb-3 font-semibold text-slate-300'>Kontak</p>
             <ul className='space-y-1.5'>
+              {wa && <li><a href={wa} target='_blank' rel='noopener noreferrer' className='transition hover:text-white'>WhatsApp</a></li>}
+              {KONTAK.email && <li><a href={`mailto:${KONTAK.email}`} className='transition hover:text-white'>{KONTAK.email}</a></li>}
               <li><a href={KONTAK.instagram} target='_blank' rel='noopener noreferrer' className='transition hover:text-white'>Instagram</a></li>
               <li><a href={KONTAK.tiktok} target='_blank' rel='noopener noreferrer' className='transition hover:text-white'>TikTok</a></li>
               <li><a href={KONTAK.linkedin} target='_blank' rel='noopener noreferrer' className='transition hover:text-white'>LinkedIn</a></li>
               <li><a href={KONTAK.portofolio} target='_blank' rel='noopener noreferrer' className='transition hover:text-white'>Portofolio</a></li>
-              {KONTAK.email && <li><a href={`mailto:${KONTAK.email}`} className='transition hover:text-white'>Email</a></li>}
             </ul>
           </div>
         </div>

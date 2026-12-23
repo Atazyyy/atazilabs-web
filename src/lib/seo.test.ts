@@ -4,12 +4,21 @@ import { metaUntuk, semuaRute, SITUS } from './seo'
 import { faqSolusi } from './solusi'
 
 describe('SEO', () => {
-  it('ada beranda, halaman cara kerja, dan 1 halaman per solusi', () => {
+  it('ada beranda, halaman cara kerja, kebijakan privasi, dan 1 halaman per solusi', () => {
     const r = semuaRute()
-    expect(r).toHaveLength(data.solusi.length + 2)
+    expect(r).toHaveLength(data.solusi.length + 3)
     expect(r[0]).toBe('/')
     expect(r).toContain('/cara-kerja/')
+    expect(r).toContain('/privasi/')
     expect(r).toContain('/solusi/booking/')
+  })
+
+  it('halaman kebijakan privasi punya meta sendiri', () => {
+    const m = metaUntuk('/privasi/')
+    expect(m.path).toBe('/privasi/')
+    expect(m.title).toContain('Kebijakan Privasi')
+    expect(m.description.length).toBeLessThanOrEqual(160)
+    expect(m.jsonLd).toHaveLength(2)
   })
 
   it('halaman cara kerja punya meta sendiri dengan 7 langkah', () => {

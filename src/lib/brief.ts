@@ -1,4 +1,10 @@
-import { SUPABASE } from '../config'
+import { KONTAK, SUPABASE, WHATSAPP } from '../config'
+
+/** Pesan saat brief gagal tersimpan: arahkan ke jalur yang benar-benar aktif (WA, email, atau Instagram). */
+export function pesanGagal(wa: string = WHATSAPP, email: string = KONTAK.email): string {
+  if (wa) return 'Brief belum tersimpan di server, tapi kamu tetap bisa mengirimnya lewat WhatsApp di bawah.'
+  return `Brief belum tersimpan di server. Klik "Simpan salinan", lalu kirim filenya ${email ? `ke ${email} atau ` : 'lewat '}DM Instagram @atazilabs.`
+}
 
 export interface Brief {
   nama: string
