@@ -19,7 +19,7 @@ import { KONTAK, linkWhatsApp, PESAN_UMUM } from './config'
 import { BriefForm } from './components/BriefForm'
 import { ChatDemo } from './components/ChatDemo'
 import { Kalkulator } from './components/Kalkulator'
-import { MockAtaziSpace, MockCaku, MockPromptCraft, MockTanamanies } from './components/MockKarya'
+import { MockAtaziSpace, MockCaku, MockPromptCraft, MockTanamanies, MockTerawang } from './components/MockKarya'
 import { Judul, Kerangka } from './components/Kerangka'
 import { Muncul } from './components/Muncul'
 import { SegeraHadir, Solusi } from './components/Solusi'
@@ -81,6 +81,17 @@ const KARYA = [
     angka: ['12 pelajaran', '60+ soal kuis', '19 templat prompt'],
     link: 'https://promptcraft-pink.vercel.app',
     Mock: MockPromptCraft,
+  },
+  {
+    nama: 'Terawang',
+    jenis: 'Alat untuk pemilik usaha',
+    isi: 'Isi omzet dan pengeluaran sebulan, lalu lihat ke mana setiap rupiah pergi. File mutasi rekening juga bisa dibaca, tanpa keluar dari perangkatmu.',
+    angka: ['58 tes otomatis lulus', 'Baca mutasi CSV, XLS, dan XLSX', '0 angka usaha dikirim ke server'],
+    link: 'https://github.com/Atazyyy/terawang-web',
+    tombol: 'Lihat kodenya',
+    /** Kartu kelima selebar dua kolom, supaya barisnya tidak timpang. */
+    lebar: true,
+    Mock: MockTerawang,
   },
 ]
 
@@ -219,7 +230,7 @@ export default function App() {
               <Judul label='Studi kasus' judul='Angka dari proyek yang sudah dibangun' sub='Bukan klaim marketing. Kode dan demonya bisa kamu cek sendiri.' />
               <div className='grid gap-6 md:grid-cols-2'>
                 {KARYA.map((k, i) => (
-                  <Muncul key={k.nama} jeda={(i % 2) * 120}>
+                  <Muncul key={k.nama} jeda={(i % 2) * 120} className={k.lebar ? 'md:col-span-2' : undefined}>
                     <article className='kaca group grid h-full overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1 hover:border-lime-300/40 sm:grid-cols-[1fr_1.1fr]'>
                       <div className='relative min-h-44 border-b border-white/5 bg-gradient-to-br from-lime-500/15 via-slate-900 to-lime-950/15 sm:border-r sm:border-b-0'>
                         <k.Mock />
@@ -236,7 +247,7 @@ export default function App() {
                           ))}
                         </ul>
                         <a href={k.link} target='_blank' rel='noopener noreferrer' className='mt-5 inline-flex items-center gap-1 text-sm font-semibold text-lime-300 hover:text-lime-200'>
-                          Buka <ArrowUpRight className='size-4' />
+                          {k.tombol ?? 'Buka'} <ArrowUpRight className='size-4' />
                         </a>
                       </div>
                     </article>

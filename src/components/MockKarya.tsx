@@ -101,3 +101,53 @@ export function MockTanamanies() {
     </div>
   )
 }
+
+/** Contoh kedai kopi di Terawang, dibulatkan ke juta: satu garis = Rp1 juta, jadi semuanya 85 garis. */
+const ARUS = [
+  { nama: 'Bahan', n: 30, x: 92, warna: '#5cc4ff' },
+  { nama: 'Gaji', n: 17, x: 160, warna: '#ffc24b' },
+  { nama: 'Sewa', n: 12, x: 222, warna: '#ff9d5c' },
+  { nama: 'Lainnya', n: 8, x: 276, warna: '#9aa8a0' },
+  { nama: 'Cicilan', n: 4, x: 332, warna: '#b69cff' },
+  { nama: 'Pribadi', n: 8, x: 382, warna: '#ff7d93' },
+  { nama: 'Tersisa', n: 6, x: null, warna: '#c6f432' },
+]
+
+/** Tiap garis datang sejajar dari kiri, lalu berbelok turun di cabangnya. Yang tersisa terus sampai tepi kanan. */
+const JALUR_ARUS = ARUS.map((c, k) => {
+  const bawah = ARUS.slice(k).reduce((t, a) => t + a.n, 0) - 1
+  const d = Array.from({ length: c.n }, (_, j) => {
+    const i = bawah - j
+    const y = 8 + i * 1.5
+    const kusut = (y + 8 * Math.sin(i * 2.4)).toFixed(1)
+    const masuk = `M-6 ${kusut}C18 ${kusut} 26 ${y} 58 ${y}`
+    if (c.x === null) return `${masuk}H530`
+    const r = 8 + j * 1.5
+    const u = c.x + (j + 0.5) * 1.5
+    return `${masuk}H${u - r}A${r} ${r} 0 0 1 ${u} ${y + r}V166`
+  }).join('')
+  return { ...c, d }
+})
+
+export function MockTerawang() {
+  return (
+    <div className='flex h-full flex-col gap-2 pt-4'>
+      <div className='flex items-baseline justify-between px-4 text-sm font-semibold'>
+        <span className='text-white'>Rp85 jt masuk</span>
+        <span className='text-lime-300'>Rp6 jt tersisa</span>
+      </div>
+      <svg viewBox='0 0 520 196' preserveAspectRatio='xMinYMin slice' className='min-h-0 w-full flex-1' role='img' aria-label='Omzet Rp85 juta digambar sebagai garis yang terpisah ke tiap pengeluaran, tersisa Rp6 juta'>
+        {JALUR_ARUS.map((c) => (
+          <g key={c.nama}>
+            <path d={c.d} fill='none' stroke={c.warna} strokeWidth={0.95} />
+            {c.x !== null && (
+              <text x={c.x} y={180} fontSize={11} fill='#cfd8d3'>
+                {c.nama}
+              </text>
+            )}
+          </g>
+        ))}
+      </svg>
+    </div>
+  )
+}
