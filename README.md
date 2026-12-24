@@ -21,6 +21,9 @@ npm run build
 | Nomor WhatsApp, link sosial media, email | `src/config.ts` |
 | Logika hitung estimasi | `src/lib/estimasi.ts` (+ tesnya di `estimasi.test.ts`) |
 | Teks halaman (hero, FAQ, contoh karya) | `src/App.tsx` |
+| Karya yang disorot (Rawitara) | `src/components/KaryaUtama.tsx`, gambarnya di `src/assets/karya/` |
+
+Gambar Rawitara dipotong dari `public/poster/` di repo rawitara-web, suasana senja dan malam di titik yang sama persis supaya bisa saling memudar: maket 870×750 mulai dari titik (140, 250), dalam rumah 900×900 mulai dari titik (540, 0) lalu dikecilkan ke 760×760.
 
 ## Halaman & SEO
 

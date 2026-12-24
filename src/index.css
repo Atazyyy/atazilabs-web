@@ -117,6 +117,11 @@ html {
     transform: translateX(-50%);
   }
 }
+@keyframes senja-ke-malam {
+  from {
+    opacity: 1;
+  }
+}
 @keyframes denyut {
   0%,
   100% {
@@ -148,6 +153,13 @@ html {
 .anim-denyut {
   animation: denyut 6s ease-in-out infinite;
 }
+/* Kartu Rawitara: senja memudar ke malam satu kali, begitu kartunya terlihat */
+.anim-senja {
+  opacity: 0;
+}
+.terlihat .anim-senja {
+  animation: senja-ke-malam 3s ease-in-out 1s both;
+}
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -162,7 +174,8 @@ html {
   .anim-titik span,
   .anim-melayang,
   .anim-geser,
-  .anim-denyut {
+  .anim-denyut,
+  .terlihat .anim-senja {
     animation: none;
   }
 }

@@ -19,6 +19,7 @@ import { KONTAK, linkWhatsApp, PESAN_UMUM } from './config'
 import { BriefForm } from './components/BriefForm'
 import { ChatDemo } from './components/ChatDemo'
 import { Kalkulator } from './components/Kalkulator'
+import { KaryaUtama } from './components/KaryaUtama'
 import { MockAtaziSpace, MockCaku, MockPromptCraft, MockTanamanies, MockTerawang } from './components/MockKarya'
 import { Judul, Kerangka } from './components/Kerangka'
 import { Muncul } from './components/Muncul'
@@ -227,7 +228,8 @@ export default function App() {
           {/* Karya */}
           <section id='karya' className='scroll-mt-16 py-24'>
             <div className='mx-auto max-w-6xl px-5'>
-              <Judul label='Studi kasus' judul='Angka dari proyek yang sudah dibangun' sub='Bukan klaim marketing. Kode dan demonya bisa kamu cek sendiri.' />
+              <Judul label='Studi kasus' judul='Angka dari proyek yang sudah dibangun' sub='Bukan klaim marketing. Demo atau kodenya bisa kamu cek sendiri.' />
+              <KaryaUtama />
               <div className='grid gap-6 md:grid-cols-2'>
                 {KARYA.map((k, i) => (
                   <Muncul key={k.nama} jeda={(i % 2) * 120} className={k.lebar ? 'md:col-span-2' : undefined}>
