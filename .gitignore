@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Film: ratusan MB, dibuat ulang dengan scripts/video.sh
+public/video

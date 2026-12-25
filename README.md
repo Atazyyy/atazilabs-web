@@ -21,9 +21,20 @@ npm run build
 | Nomor WhatsApp, link sosial media, email | `src/config.ts` |
 | Logika hitung estimasi | `src/lib/estimasi.ts` (+ tesnya di `estimasi.test.ts`) |
 | Teks halaman (hero, FAQ, contoh karya) | `src/App.tsx` |
-| Karya yang disorot (Rawitara) | `src/components/KaryaUtama.tsx`, gambarnya di `src/assets/karya/` |
+| Karya yang disorot (Rawitara + filmnya) | `src/components/KaryaUtama.tsx`, sampulnya di `src/assets/karya/` |
 
-Gambar Rawitara dipotong dari `public/poster/` di repo rawitara-web, suasana senja dan malam di titik yang sama persis supaya bisa saling memudar: maket 870×750 mulai dari titik (140, 250), dalam rumah 900×900 mulai dari titik (540, 0) lalu dikecilkan ke 760×760.
+## Film Rawitara
+
+Kartu teratas di bagian Karya membuka film demo 40 detik: versi lebar untuk laptop (sampai 4K), versi tegak untuk HP yang berdiri (sampai 1440×2560). Ketajamannya menyesuaikan layar dan internet penonton, dan videonya baru diunduh setelah tombolnya ditekan.
+
+```bash
+sh scripts/video.sh lebar    # sumbernya ../atazilabs-video/demo-rawitara (render/ dan audio/jadi/)
+sh scripts/video.sh tegak
+```
+
+- Hasilnya di `public/video/` (ratusan MB, tidak masuk git). `npm run deploy` berhenti kalau foldernya belum ada atau tidak lengkap.
+- Kenapa dipecah jadi potongan 4 detik (HLS), bukan satu MP4: Cloudflare Pages tidak melayani permintaan Range yang dibutuhkan iPhone, dan membatasi 25 MiB per file.
+- Film diganti? Naikkan nomor folder `rawitara-1` di `scripts/video.sh`, `scripts/cek-film.mjs`, dan `KaryaUtama.tsx`.
 
 ## Halaman & SEO
 
