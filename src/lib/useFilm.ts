@@ -16,9 +16,10 @@ export function useFilm(film: Film) {
     const { default: Pemutar } = await import('hls.js/light')
     if (!dialog.current?.open) return // keburu ditutup
     if (!Pemutar.isSupported()) return setGagal(true)
-    // Mulai dari tebakan internet 8 Mbps supaya detik pertama tidak buram, lalu menyesuaikan sendiri.
+    // Internet kencang langsung mulai 1080p; selain itu mulai 720p supaya tidak tersendat, lalu naik sendiri.
+    const mbps = (navigator as Navigator & { connection?: { downlink?: number } }).connection?.downlink ?? 5
     // Ketajaman dibatasi seukuran layar; di HP cukup 2 piksel per titik, supaya kuota tidak habis untuk yang tak terlihat.
-    const h = new Pemutar({ capLevelToPlayerSize: true, maxDevicePixelRatio: 2, abrEwmaDefaultEstimate: 8e6 })
+    const h = new Pemutar({ capLevelToPlayerSize: true, maxDevicePixelRatio: 2, abrEwmaDefaultEstimate: Math.max(mbps, 4) * 1e6 })
     hls.current = h
     h.on(Pemutar.Events.ERROR, (_, e) => {
       if (e.fatal) setGagal(true)
